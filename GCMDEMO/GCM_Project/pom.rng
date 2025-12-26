@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar ns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+    <start>
+        <element name="project">
+            <attribute name="xsi:schemaLocation"/>
+            <element name="modelVersion">
+                <data type="NMTOKEN"/>
+            </element>
+            <ref name="groupId"/>
+            <ref name="artifactId"/>
+            <ref name="version"/>
+            <element name="properties">
+                <element name="project.build.sourceEncoding">
+                    <data type="NCName"/>
+                </element>
+                <element name="maven.compiler.source">
+                    <data type="integer"/>
+                </element>
+                <element name="maven.compiler.target">
+                    <data type="integer"/>
+                </element>
+                <element name="javafx.version">
+                    <data type="NMTOKEN"/>
+                </element>
+            </element>
+            <element name="dependencies">
+                <oneOrMore>
+                    <ref name="dependency"/>
+                </oneOrMore>
+            </element>
+            <oneOrMore>
+                <ref name="dependency"/>
+            </oneOrMore>
+            <element name="build">
+                <element name="plugins">
+                    <oneOrMore>
+                        <element name="plugin">
+                            <ref name="groupId"/>
+                            <ref name="artifactId"/>
+                            <ref name="version"/>
+                            <element name="configuration">
+                                <choice>
+                                    <element name="mainClass">
+                                        <data type="NCName"/>
+                                    </element>
+                                    <group>
+                                        <element name="source">
+                                            <data type="integer"/>
+                                        </element>
+                                        <element name="target">
+                                            <data type="integer"/>
+                                        </element>
+                                    </group>
+                                </choice>
+                            </element>
+                        </element>
+                    </oneOrMore>
+                </element>
+            </element>
+        </element>
+    </start>
+    <define name="groupId">
+        <element name="groupId">
+            <data type="NCName"/>
+        </element>
+    </define>
+    <define name="artifactId">
+        <element name="artifactId">
+            <data type="NCName"/>
+        </element>
+    </define>
+    <define name="version">
+        <element name="version">
+            <text/>
+        </element>
+    </define>
+    <define name="dependency">
+        <element name="dependency">
+            <ref name="groupId"/>
+            <ref name="artifactId"/>
+            <ref name="version"/>
+        </element>
+    </define>
+</grammar>
