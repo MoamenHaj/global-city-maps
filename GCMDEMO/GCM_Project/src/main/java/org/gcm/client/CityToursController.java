@@ -38,12 +38,11 @@ public class CityToursController {
             try {
                 UserDto user = ClientSession.getInstance().getUser();
                 Long userId = (user != null) ? user.getId() : null;
-                
+
                 System.out.println("DEBUG: Fetching tours for CityID=" + currentCity.getCityId() + ", UserID=" + userId);
-                
-                // ✅ Send CityID AND UserID to check purchases
+
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_CITY_TOURS, new Object[]{currentCity.getCityId(), userId}));
-                
+
                 Object response = GcmClient.getInstance().waitForResponse();
 
                 List<TourDto> tours = null;
@@ -76,24 +75,20 @@ public class CityToursController {
 
         for (TourDto tour : tours) {
             System.out.println("DEBUG: Displaying Tour: " + tour.getTourName() + ", Purchased: " + tour.isPurchased());
-            
+
             VBox card = new VBox(5);
             card.setStyle("-fx-background-color: white; -fx-padding: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-background-radius: 5; -fx-border-color: #e0e0e0; -fx-border-radius: 5;");
 
-            // Tour Name
             Label name = new Label(tour.getTourName() != null ? tour.getTourName() : "Unnamed Tour");
             name.setStyle("-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #0d1b2a;");
 
-            // Tour Description
             Label desc = new Label(tour.getDescription() != null ? tour.getDescription() : "No description available.");
             desc.setWrapText(true);
             desc.setStyle("-fx-text-fill: #555; -fx-font-size: 14px;");
 
-            // POI Section (Conditional)
             VBox poiBox = new VBox(2);
             poiBox.setStyle("-fx-padding: 10 0 0 0;");
-            
-            // ✅ Check Purchase Status
+
             if (tour.isPurchased()) {
                 int stopCount = (tour.getPoiNames() != null) ? tour.getPoiNames().size() : 0;
                 Label poiHeader = new Label("Route Stops (" + stopCount + "):");
@@ -111,26 +106,24 @@ public class CityToursController {
                         poiBox.getChildren().add(poiLabel);
                     }
                 }
-                
-                // ✅ NEW: View Map Button
+
                 Button btnMap = new Button("🗺 View Map");
                 btnMap.setStyle("-fx-background-color: #2196f3; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-margin: 10 0 0 0;");
                 btnMap.setOnAction(e -> handleViewMap(tour));
                 poiBox.getChildren().add(btnMap);
-                
+
             } else {
-                // Not Purchased
+
                 Label lockedLabel = new Label("🔒 Purchase to view stops");
                 lockedLabel.setStyle("-fx-text-fill: #d32f2f; -fx-font-style: italic;");
                 poiBox.getChildren().add(lockedLabel);
-                
+
                 Button btnBuy = new Button("Buy Now");
                 btnBuy.setStyle("-fx-background-color: #ff9800; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;");
                 btnBuy.setOnAction(e -> handlePurchase(tour));
                 poiBox.getChildren().add(btnBuy);
             }
 
-            // Price
             Label price = new Label("Price: $" + tour.getPrice());
             price.setStyle("-fx-text-fill: #2962ff; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 10 0 0 0;");
 
@@ -138,25 +131,25 @@ public class CityToursController {
             listContainer.getChildren().add(card);
         }
     }
-    
+
     private void handlePurchase(TourDto tour) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/PaymentView.fxml"));
             javafx.scene.Parent root = loader.load();
 
             PaymentController controller = loader.getController();
-            // Pass tour and a callback to refresh this view on success
+
             controller.setPaymentData(tour, this::fetchToursFromServer);
 
             Stage stage = new Stage();
-            stage.initModality(Modality.APPLICATION_MODAL); // Block interaction with other windows
+            stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle("Secure Payment");
             stage.setScene(new Scene(root));
             stage.showAndWait();
-            
+
         } catch (IOException e) { e.printStackTrace(); }
     }
-    
+
     private void handleViewMap(TourDto tour) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/MapView.fxml"));

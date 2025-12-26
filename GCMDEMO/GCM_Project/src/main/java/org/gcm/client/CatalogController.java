@@ -26,7 +26,7 @@ public class CatalogController {
 
     @FXML
     public void initialize() {
-        // 1. Setup User Info
+
         UserDto currentUser = ClientSession.getInstance().getUser();
         if (currentUser != null) {
             lblWelcome.setText(currentUser.getUsername());
@@ -34,35 +34,30 @@ public class CatalogController {
             String role = currentUser.getRole();
             if (lblRole != null) lblRole.setText(role);
 
-            // --- ROLE LOGIC CORRECTION ---
-            // CONTENT_MANAGER = Worker (Can edit, sends requests)
-            // ADMIN = Manager (Approves requests)
-            
             boolean isWorker = "CONTENT_MANAGER".equalsIgnoreCase(role) || "CONTENT_WORKER".equalsIgnoreCase(role);
             boolean isManager = "ADMIN".equalsIgnoreCase(role) || "Manager".equalsIgnoreCase(role);
-            
+
             if (btnContentDashboard != null) {
-                // Both Worker and Manager can access Content Dashboard
+
                 boolean canManageContent = isManager || isWorker;
                 btnContentDashboard.setVisible(canManageContent);
                 btnContentDashboard.setManaged(canManageContent);
             }
-            
+
             if (btnMessageBox != null) {
-                // Only Manager (ADMIN) can access Message Box (Approvals)
+
                 btnMessageBox.setVisible(isManager);
                 btnMessageBox.setManaged(isManager);
             }
         }
 
-        // 2. Load Real Data
         loadRealCatalogData();
     }
 
     private void loadRealCatalogData() {
         new Thread(() -> {
             try {
-                // ✅ REQUEST REAL DATA FROM DB
+
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_CATALOG_REQUEST, null));
                 Object response = GcmClient.getInstance().waitForResponse();
 
@@ -73,7 +68,7 @@ public class CatalogController {
                         Platform.runLater(() -> displayCities(cities));
                     }
                 }
-                // Handle raw list automatic unpacking
+
                 else if (response instanceof List) {
                     List<CityDto> cities = (List<CityDto>) response;
                     Platform.runLater(() -> displayCities(cities));
@@ -126,18 +121,12 @@ public class CatalogController {
         } catch (IOException e) { e.printStackTrace(); }
     }
 
-    // ✅ NEW: Open Message Box (Manager Requests View)
     @FXML public void openMessageBox() {
         try {
-            // CHANGED: Now opens ManagerRequestsView.fxml instead of MessageBox.fxml
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/ManagerRequestsView.fxml"));
             javafx.scene.Parent root = loader.load();
-            
-            // We use the current stage to navigate, or open a new one if preferred.
-            // Usually "Message Box" implies a popup or a new screen.
-            // Let's keep it as a new stage for now as it was before, or replace the scene.
-            // Since ManagerRequestsView has a "Back" button that goes to CatalogView, replacing the scene is better navigation flow.
-            
+
             Stage stage = (Stage) gridCities.getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle("Manager Requests");

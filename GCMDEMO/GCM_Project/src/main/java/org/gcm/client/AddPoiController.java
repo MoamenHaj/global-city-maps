@@ -14,11 +14,9 @@ public class AddPoiController {
     @FXML private TextArea taDesc;
     @FXML private Label lblStatus;
 
-    // Internal state
     private Long passedCityId;
     private PoiDto editingPoi;
 
-    // ✅ METHOD 1: RECEIVE DATA
     public void setPoiData(CityDto city, PoiDto poi) {
         if (city != null) {
             this.passedCityId = city.getCityId();
@@ -37,7 +35,6 @@ public class AddPoiController {
         }
     }
 
-    // ✅ METHOD 2: SUBMIT
     @FXML
     public void handleSubmit() {
         try {
@@ -59,25 +56,20 @@ public class AddPoiController {
             PoiDto poiToSend = new PoiDto(idToSend, name, desc, lat, lng, 0);
             poiToSend.setCityId(cityId);
 
-            // Send Request
             Message msg = new Message(MessageType.ADD_POI_REQUEST, poiToSend);
             GcmClient.getInstance().sendRequest(msg);
 
             lblStatus.setText("Request Sent!");
-
-            // Optional: Close window automatically on success
-            // handleBack();
 
         } catch (NumberFormatException e) {
             lblStatus.setText("Invalid ID or Coordinates");
         }
     }
 
-    // ✅ METHOD 3: HANDLE BACK (Fixes your Crash)
     @FXML
     public void handleBack() {
         try {
-            // Option 1: Try to get stage from a component we know exists
+
             Stage stage = null;
 
             if (lblStatus != null && lblStatus.getScene() != null) {
@@ -86,7 +78,6 @@ public class AddPoiController {
                 stage = (Stage) tfName.getScene().getWindow();
             }
 
-            // Option 2: Close it
             if (stage != null) {
                 stage.close();
             } else {

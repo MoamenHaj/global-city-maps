@@ -19,7 +19,6 @@ public class RequestService {
         return instance;
     }
 
-    // Worker creates a request
     public boolean createRequest(Long userId, String entity, Long relatedId, String action, String data) {
         ModificationRequest req = new ModificationRequest(userId, entity, relatedId, action, data, "PENDING");
         return repository.save(req);
@@ -51,9 +50,9 @@ public class RequestService {
         if ("TOUR".equalsIgnoreCase(req.getRelatedEntity())) {
             success = handleTourRequest(req);
         } else if ("CITY".equalsIgnoreCase(req.getRelatedEntity())) {
-            success = true; // Placeholder for City logic
+            success = true;
         } else if ("POI".equalsIgnoreCase(req.getRelatedEntity())) {
-            success = true; // Placeholder for POI logic
+            success = true;
         }
 
         if (success) {
@@ -75,38 +74,32 @@ public class RequestService {
         return false;
     }
 
-    // --- CRASH-PROOF LOGIC HANDLER ---
-
     private boolean handleTourRequest(ModificationRequest req) {
         String rawData = req.getNewDataJson();
         if (rawData == null) return false;
 
-        // 🛡️ SECURITY CHECK: Base64 alphabet does NOT contain colons (:).
-        // If we see a colon, we KNOW it is the old Legacy Format (e.g. "1::Jerusalem::...").
-
         boolean isLegacy = rawData.contains(":");
 
         if (isLegacy) {
-            // --- PATH A: LEGACY FORMAT (Split String) ---
+
             System.out.println("⚠️ Parsing Legacy Data: " + rawData);
             try {
                 String[] parts = rawData.split("::");
                 if (parts.length >= 4) {
                     Tour tour = new Tour(
-                            Long.parseLong(parts[0]),     // City ID
-                            parts[1],                     // Name
-                            parts[2],                     // Desc
-                            Double.parseDouble(parts[3])  // Price
+                            Long.parseLong(parts[0]),
+                            parts[1],
+                            parts[2],
+                            Double.parseDouble(parts[3])
                     );
 
-                    // Legacy requests didn't support stops well, so we ignore them or parse if present
                     return repository.save(tour);
                 }
             } catch (Exception ex) {
                 System.err.println("❌ Failed to parse legacy data: " + ex.getMessage());
             }
         } else {
-            // --- PATH B: NEW OBJECT FORMAT (Java Serializer) ---
+
             System.out.println("📦 Parsing Java Object...");
             try {
                 Object obj = JavaSerializer.fromString(rawData);
@@ -115,7 +108,6 @@ public class RequestService {
                     TourPayload data = (TourPayload) obj;
                     Tour tour = new Tour(data.getCityId(), data.getTourName(), data.getDescription(), data.getPrice());
 
-                    // Add Stops logic
                     if (data.getPoiIds() != null) {
                         for (Long pid : data.getPoiIds()) {
                             Poi p = repository.findById(Poi.class, pid);

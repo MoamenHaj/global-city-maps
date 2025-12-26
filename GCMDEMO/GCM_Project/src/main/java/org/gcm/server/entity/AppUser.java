@@ -22,11 +22,10 @@ public class AppUser {
 
     @Column(name = "role")
     private String role;
-    
+
     @Column(name = "phone")
     private String phone;
 
-    // Constructors
     public AppUser() {}
 
     public AppUser(String username, String password, String email, String role, String phone) {
@@ -37,7 +36,6 @@ public class AppUser {
         this.phone = phone;
     }
 
-    // Getters and Setters
     public Long getUserId() { return userId; }
     public void setUserId(Long userId) { this.userId = userId; }
 
@@ -52,7 +50,7 @@ public class AppUser {
 
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
-    
+
     public String getPhone() { return phone; }
     public void setPhone(String phone) { this.phone = phone; }
 }

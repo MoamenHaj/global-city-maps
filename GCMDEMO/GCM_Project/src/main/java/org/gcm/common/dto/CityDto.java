@@ -5,26 +5,24 @@ import java.io.Serializable;
 public class CityDto implements Serializable {
     private Long cityId;
     private String cityName;
-    private String description; // <--- NEW FIELD
+    private String description;
     private int mapsCount;
     private double oneTimePrice;
     private String currency;
 
-    // --- UPDATED CONSTRUCTOR ---
     public CityDto(Long cityId, String cityName, String description, int mapsCount, double oneTimePrice, String currency) {
         this.cityId = cityId;
         this.cityName = cityName;
-        this.description = description; // <--- ASSIGN IT
+        this.description = description;
         this.mapsCount = mapsCount;
         this.oneTimePrice = oneTimePrice;
         this.currency = currency;
     }
 
-    // --- GETTERS & SETTERS ---
     public Long getCityId() { return cityId; }
     public String getCityName() { return cityName; }
 
-    public String getDescription() { return description; } // <--- NEW GETTER
+    public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
     public int getMapsCount() { return mapsCount; }

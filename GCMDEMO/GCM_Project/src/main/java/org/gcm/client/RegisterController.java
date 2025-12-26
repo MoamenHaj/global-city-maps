@@ -23,7 +23,7 @@ public class RegisterController {
     @FXML private TextField phoneField;
     @FXML
     public void handleRegisterSubmit() {
-        // Get the text from the UI
+
         String user = tfUser.getText();
         String pass = pfPass.getText();
         String email = tfEmail.getText();
@@ -31,7 +31,6 @@ public class RegisterController {
         String lastName = lastNameField.getText();
         String phone = phoneField.getText();
 
-        //  Validate inputs
         if (user.isEmpty() || pass.isEmpty() || email.isEmpty() || firstName.isEmpty() || lastName.isEmpty()) {
             lblStatus.setText("Please fill in all required fields (Name, User, Pass, Email).");
             return;
@@ -41,7 +40,6 @@ public class RegisterController {
             try {
                 GcmClient client = GcmClient.getInstance();
 
-                //Update the data
                 String[] regData = {
                         user,
                         pass,

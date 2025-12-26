@@ -10,7 +10,7 @@ public class TourPayload implements Serializable {
     private String tourName;
     private String description;
     private double price;
-    private List<Long> poiIds; // The list of POIs in this tour
+    private List<Long> poiIds;
 
     public TourPayload(Long cityId, String tourName, String description, double price, List<Long> poiIds) {
         this.cityId = cityId;

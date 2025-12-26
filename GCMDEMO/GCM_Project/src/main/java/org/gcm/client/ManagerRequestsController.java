@@ -24,7 +24,6 @@ public class ManagerRequestsController {
     @FXML private TableColumn<ModificationRequestDto, String> colWorker;
     @FXML private TableColumn<ModificationRequestDto, String> colDesc;
 
-    // We handle both possible names for the status column
     @FXML private TableColumn<ModificationRequestDto, String> colDate;
     @FXML private TableColumn<ModificationRequestDto, String> colStatus;
 
@@ -36,7 +35,7 @@ public class ManagerRequestsController {
 
     @FXML
     public void initialize() {
-        // 1. SAFE BINDING (Fixes "Empty Table" bug)
+
         if(colId != null) colId.setCellValueFactory(cell -> new SimpleLongProperty(cell.getValue().getRequestId()).asObject());
         if(colWorker != null) colWorker.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getWorkerName()));
         if(colDesc != null) colDesc.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getDescription()));
@@ -56,12 +55,11 @@ public class ManagerRequestsController {
                 GcmClient client = GcmClient.getInstance();
                 client.sendRequest(new Message(MessageType.GET_PENDING_REQUESTS, null));
                 Object response = client.waitForResponse();
-                
+
                 System.out.println("DEBUG: Client received response type: " + (response == null ? "NULL" : response.getClass().getName()));
 
                 List<ModificationRequestDto> data = null;
 
-                // --- THE FIX: HANDLE BOTH MESSAGE AND RAW LIST ---
                 if (response instanceof Message) {
                     Message msg = (Message) response;
                     if (msg.getData() instanceof List) {
@@ -69,12 +67,11 @@ public class ManagerRequestsController {
                     }
                 }
                 else if (response instanceof List) {
-                    // This is what your Server is sending right now!
+
                     System.out.println("✅ Received Raw List directly!");
                     data = (List<ModificationRequestDto>) response;
                 }
 
-                // Update UI
                 if (data != null) {
                     List<ModificationRequestDto> finalData = data;
                     Platform.runLater(() -> {
@@ -101,14 +98,14 @@ public class ManagerRequestsController {
             try {
                 GcmClient.getInstance().sendRequest(new Message(type, selected.getRequestId()));
                 Object response = GcmClient.getInstance().waitForResponse();
-                
+
                 boolean success = false;
                 if (response instanceof Message) {
                     success = (boolean) ((Message) response).getData();
                 } else if (response instanceof Boolean) {
                     success = (Boolean) response;
                 }
-                
+
                 if (success) {
                     Platform.runLater(() -> {
                         lblStatus.setText("Request processed successfully.");

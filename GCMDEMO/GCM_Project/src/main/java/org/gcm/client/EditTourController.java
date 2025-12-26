@@ -23,16 +23,14 @@ public class EditTourController {
 
     private ObservableList<PoiDto> routeList = FXCollections.observableArrayList();
 
-    // Internal Data
     private TourDto currentTour;
     private Long currentCityId;
 
     @FXML
     public void initialize() {
-        // 1. Bind UI List
+
         lvRoute.setItems(routeList);
 
-        // 2. Auto-Numbering (1. Name, 2. Name...)
         lvRoute.setCellFactory(param -> new ListCell<PoiDto>() {
             @Override
             protected void updateItem(PoiDto item, boolean empty) {
@@ -46,39 +44,27 @@ public class EditTourController {
             }
         });
 
-        // 3. Register this controller to receive POI data
-        // (Assuming your GcmClient/ChatClient has a static 'currentController' field)
-        // ClientSession.getInstance().setCurrentController(this);
     }
 
-    // ✅ FIXED METHOD: Matches your call in CityEditController
     public void setTourData(CityDto city, TourDto tour) {
         this.currentCityId = city.getCityId();
         this.currentTour = tour;
 
-        // 1. Request POIs for this City (for the dropdown)
         Message msg = new Message(MessageType.GET_CITY_POIS, currentCityId);
         GcmClient.getInstance().sendRequest(msg);
 
-        // 2. If Editing, fill the fields
         if (tour != null) {
             tfName.setText(tour.getTourName());
             taDescription.setText(tour.getDescription());
             tfPrice.setText(String.valueOf(tour.getPrice()));
-            // tfDuration.setText(tour.getDuration());
 
-            // Note: If you have POI IDs in the tour, you'll need logic
-            // to match them with the POI list once it arrives.
         }
     }
 
-    // ✅ CALL THIS FROM YOUR CLIENT MAIN when GET_CITY_POIS_RESPONSE arrives
     public void setPoisList(List<PoiDto> pois) {
-        // Populate the dropdown
+
         cmbPois.setItems(FXCollections.observableArrayList(pois));
     }
-
-    // --- BUTTON ACTIONS ---
 
     @FXML
     public void handleAddPoi() {
@@ -125,13 +111,11 @@ public class EditTourController {
             String name = tfName.getText();
             double price = Double.parseDouble(tfPrice.getText());
 
-            // Get IDs in order
             List<Long> orderedPoiIds = new ArrayList<>();
             for (PoiDto p : routeList) {
                 orderedPoiIds.add(p.getId());
             }
 
-            // Create DTO
             TourDto tourToSend = new TourDto(
                     (currentTour != null ? currentTour.getCityId() : 0L),
                     currentCityId,
@@ -142,11 +126,10 @@ public class EditTourController {
             );
             tourToSend.setPoiIds(orderedPoiIds);
 
-            // Send Request (Add or Update)
             MessageType type = (currentTour == null) ? MessageType.ADD_TOUR_REQUEST : MessageType.UPDATE_TOUR_REQUEST;
             GcmClient.getInstance().sendRequest(new Message(type, tourToSend));
 
-            handleCancel(); // Close window
+            handleCancel();
 
         } catch (NumberFormatException e) {
             showAlert("Invalid Input", "Price must be a number.");

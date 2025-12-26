@@ -16,7 +16,6 @@ public class CustomerProfile {
     @Column(name = "last_name")
     private String lastName;
 
-    // Constructors
     public CustomerProfile() {}
 
     public CustomerProfile(Long userId, String firstName, String lastName) {
@@ -25,7 +24,6 @@ public class CustomerProfile {
         this.lastName = lastName;
     }
 
-    // Getters and Setters
     public Long getUserId() { return userId; }
     public void setUserId(Long userId) { this.userId = userId; }
 

@@ -18,7 +18,7 @@ public class MessageBoxController {
 
     @FXML
     public void handleClose() {
-        // Get the stage (window) and close it
+
         Stage stage = (Stage) btnClose.getScene().getWindow();
         stage.close();
     }

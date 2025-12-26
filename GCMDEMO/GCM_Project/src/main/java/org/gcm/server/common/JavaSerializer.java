@@ -5,7 +5,6 @@ import java.util.Base64;
 
 public class JavaSerializer {
 
-    // Converts Object -> String (Safe for Database)
     public static String toString(Serializable object) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -19,7 +18,6 @@ public class JavaSerializer {
         }
     }
 
-    // Converts String -> Object
     public static Object fromString(String base64String) {
         try {
             byte[] data = Base64.getDecoder().decode(base64String);

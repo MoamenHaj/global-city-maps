@@ -26,8 +26,6 @@ public class GcmRepository {
         return instance;
     }
 
-    // --- GENERIC CRUD METHODS (Create, Read, Update, Delete) ---
-
     public <T> boolean save(T entity) {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
@@ -88,8 +86,6 @@ public class GcmRepository {
         }
     }
 
-    // --- SPECIFIC QUERIES (Read Only) ---
-
     public AppUser findUserByUsername(String username) {
         try (Session session = sessionFactory.openSession()) {
             return session.createQuery("FROM AppUser WHERE username = :u", AppUser.class)
@@ -112,7 +108,6 @@ public class GcmRepository {
         }
     }
 
-    // Helper for Purchase Check
     public boolean hasPurchased(Long userId, Long tourId) {
         try (Session session = sessionFactory.openSession()) {
             Long count = session.createQuery("SELECT count(p) FROM Purchase p WHERE p.userId = :uid AND p.tourId = :tid", Long.class)
@@ -123,7 +118,6 @@ public class GcmRepository {
         } catch (Exception e) { return false; }
     }
 
-    // Provide session for complex operations if needed
     public Session openSession() {
         return sessionFactory.openSession();
     }

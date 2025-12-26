@@ -20,8 +20,7 @@ public class ManagerStatsController {
     @FXML private Label lblTotalRevenue;
     @FXML private Label lblTotalPurchases;
     @FXML private TableView<PurchaseReportDto> tblReport;
-    
-    // Columns (Not injected from FXML anymore)
+
     private TableColumn<PurchaseReportDto, Long> colId;
     private TableColumn<PurchaseReportDto, String> colDate;
     private TableColumn<PurchaseReportDto, String> colUser;
@@ -33,32 +32,32 @@ public class ManagerStatsController {
         setupTable();
         handleRefresh();
     }
-    
+
     private void setupTable() {
         colId = new TableColumn<>("ID");
         colId.setCellValueFactory(new PropertyValueFactory<>("purchaseId"));
         colId.setPrefWidth(50);
-        
+
         colDate = new TableColumn<>("Date");
         colDate.setCellValueFactory(new PropertyValueFactory<>("purchaseDate"));
         colDate.setPrefWidth(150);
-        
+
         colUser = new TableColumn<>("User");
         colUser.setCellValueFactory(new PropertyValueFactory<>("userName"));
         colUser.setPrefWidth(150);
-        
+
         colCity = new TableColumn<>("City");
         colCity.setCellValueFactory(new PropertyValueFactory<>("cityName"));
         colCity.setPrefWidth(150);
-        
+
         colTour = new TableColumn<>("Tour");
         colTour.setCellValueFactory(new PropertyValueFactory<>("tourName"));
         colTour.setPrefWidth(200);
-        
+
         colPrice = new TableColumn<>("Price");
         colPrice.setCellValueFactory(new PropertyValueFactory<>("price"));
         colPrice.setPrefWidth(100);
-        
+
         tblReport.getColumns().addAll(colId, colDate, colUser, colCity, colTour, colPrice);
     }
 

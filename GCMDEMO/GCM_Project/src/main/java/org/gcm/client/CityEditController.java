@@ -86,7 +86,6 @@ public class CityEditController {
         btnEdit.setStyle("-fx-background-color: #e3f2fd; -fx-text-fill: #2962ff; -fx-cursor: hand;");
         btnEdit.setMaxWidth(Double.MAX_VALUE); HBox.setHgrow(btnEdit, Priority.ALWAYS);
 
-        // ✅ PASS THE FULL DTO HERE
         btnEdit.setOnAction(e -> openTourEditor(tour));
 
         Button btnDelete = new Button("Delete");
@@ -100,7 +99,7 @@ public class CityEditController {
     }
 
     @FXML public void handleAddTour() {
-        // Pass NULL for new tour
+
         openTourEditor(null);
     }
 
@@ -108,15 +107,13 @@ public class CityEditController {
         new Thread(() -> {
             try {
                 UserDto user = ClientSession.getInstance().getUser();
-                // Send WORKER_UPDATE_REQUEST for DELETE action
+
                 Object[] reqData = { user.getId(), "TOUR", tour.getTourId(), "DELETE", "Request to delete tour: " + tour.getTourName() };
-                
+
                 GcmClient.getInstance().sendRequest(new Message(MessageType.WORKER_UPDATE_REQUEST, reqData));
-                
-                // We don't wait for response or reload immediately because it's a request.
-                // Maybe show a popup saying "Delete request sent".
+
                 Platform.runLater(() -> {
-                    // Optional: Show alert
+
                     System.out.println("Delete request sent for tour: " + tour.getTourName());
                 });
 
@@ -124,19 +121,18 @@ public class CityEditController {
         }).start();
     }
 
-    // ✅ UPDATED METHOD SIGNATURE TO ACCEPT DTO
     private void openTourEditor(TourDto tour) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/EditTourView.fxml"));
             javafx.scene.Parent root = loader.load();
 
             EditTourController controller = loader.getController();
-            
+
             if (tour != null) {
-                // Edit existing
+
                 controller.setTourData(currentCity, tour);
             } else {
-                // Create new
+
                 controller.setTourData(currentCity, null);
             }
 
@@ -151,42 +147,39 @@ public class CityEditController {
             stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/org/gcm/client/ContentDashboard.fxml"))));
         } catch (IOException e) { e.printStackTrace(); }
     }
-    
-    // ✅ NEW: Edit City Details
+
     @FXML public void handleEditCity() {
         try {
-            // Reuse the AddCityView but populate it with current city data
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/AddCityView.fxml"));
             javafx.scene.Parent root = loader.load();
 
             AddCityController controller = loader.getController();
-            controller.setCityData(currentCity); // Pre-fill data
+            controller.setCityData(currentCity);
 
             Stage stage = (Stage) lblCityName.getScene().getWindow();
             stage.setScene(new Scene(root));
         } catch (IOException e) { e.printStackTrace(); }
     }
-    
-    // ✅ NEW: Delete City
+
     @FXML public void handleDeleteCity() {
         new Thread(() -> {
             try {
                 UserDto user = ClientSession.getInstance().getUser();
-                // Send WORKER_UPDATE_REQUEST for DELETE action
+
                 Object[] reqData = { user.getId(), "CITY", currentCity.getCityId(), "DELETE", "Request to delete city: " + currentCity.getCityName() };
-                
+
                 GcmClient.getInstance().sendRequest(new Message(MessageType.WORKER_UPDATE_REQUEST, reqData));
-                
+
                 Platform.runLater(() -> {
-                    // Go back to dashboard after sending request
+
                     handleBack();
                 });
 
             } catch (Exception e) { e.printStackTrace(); }
         }).start();
     }
-    
-    // ✅ NEW: Manage POIs
+
     @FXML public void handleManagePois() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/CityPoisView.fxml"));

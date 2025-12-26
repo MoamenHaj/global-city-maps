@@ -20,19 +20,18 @@ public class MapService {
     }
 
     public MapResponseDto getMapForTour(long tourId, AppUser user) throws IllegalAccessException {
-        // 1. Fetch Tour using GENERIC findById
+
         Tour tour = repository.findById(Tour.class, tourId);
         if (tour == null) throw new IllegalArgumentException("Tour not found");
 
-        // 2. Authorization Logic
         boolean isAuthorized = false;
         if (user != null) {
-            // Re-fetch user to ensure role is up to date
+
             AppUser dbUser = repository.findById(AppUser.class, user.getUserId());
             String role = (dbUser != null) ? dbUser.getRole() : "CUSTOMER";
 
             if (!"CUSTOMER".equalsIgnoreCase(role)) {
-                isAuthorized = true; // Workers/Managers have access
+                isAuthorized = true;
             } else {
                 isAuthorized = repository.hasPurchased(user.getUserId(), tourId);
             }
@@ -40,13 +39,12 @@ public class MapService {
 
         if (!isAuthorized) throw new IllegalAccessException("Purchase required");
 
-        // 3. Assemble Response
         MapEntity mapEntity = tour.getMap();
         MapDto mapDto = (mapEntity != null) ?
                 new MapDto(mapEntity.getId(), mapEntity.getProvider(), mapEntity.getZoom()) : null;
 
         List<PoiDto> poiDtos = new ArrayList<>();
-        // Use the Fixed TourStop Logic
+
         if (tour.getStops() != null) {
             for (TourStop stop : tour.getStops()) {
                 Poi p = stop.getPoi();
@@ -58,7 +56,7 @@ public class MapService {
 
     public boolean purchaseMap(long tourId, AppUser user) {
         if (user == null) return false;
-        // Check if already exists
+
         if (repository.hasPurchased(user.getUserId(), tourId)) return true;
 
         Purchase p = new Purchase(user.getUserId(), tourId);

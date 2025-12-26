@@ -3,7 +3,7 @@ package org.gcm.common.dto;
 import java.io.Serializable;
 
 public class PoiDto implements Serializable {
-    // ... existing fields ...
+
     private Long poiId;
     private String name;
     private String description;
@@ -11,10 +11,8 @@ public class PoiDto implements Serializable {
     private double lng;
     private int orderIndex;
 
-    // ✅ NEW FIELD: Link to the City
     private Long cityId;
 
-    // ... existing constructors ...
     public PoiDto(Long poiId, String name, String description, double lat, double lng, int orderIndex) {
         this.poiId = poiId;
         this.name = name;
@@ -24,13 +22,9 @@ public class PoiDto implements Serializable {
         this.orderIndex = orderIndex;
     }
 
-    // ... existing getters ...
-
-    // ✅ ADD THESE FOR CITY ID
     public Long getCityId() { return cityId; }
     public void setCityId(Long cityId) { this.cityId = cityId; }
 
-    // ... existing getId, getName, etc. ...
     public Long getId() { return poiId; }
     public String getName() { return name; }
     public String getDescription() { return description; }

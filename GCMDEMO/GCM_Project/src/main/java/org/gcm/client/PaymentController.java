@@ -34,18 +34,16 @@ public class PaymentController {
         String expiry = tfExpiry.getText();
         String cvv = tfCvv.getText();
 
-        // Basic Validation
         if (card.isEmpty() || expiry.isEmpty() || cvv.isEmpty()) {
             showError("All fields are required.");
             return;
         }
-        
+
         if (card.length() < 13) {
             showError("Invalid Card Number.");
             return;
         }
 
-        // Processing
         lblError.setText("Processing Payment...");
         lblError.setStyle("-fx-text-fill: blue;");
         lblError.setVisible(true);
@@ -53,32 +51,30 @@ public class PaymentController {
         new Thread(() -> {
             try {
                 System.out.println("DEBUG: Sending PURCHASE_TOUR_REQUEST...");
-                
-                // Send Purchase Request
+
                 UserDto user = ClientSession.getInstance().getUser();
                 Object[] reqData = { user.getId(), tour.getTourId() };
-                
+
                 GcmClient.getInstance().sendRequest(new Message(MessageType.PURCHASE_TOUR_REQUEST, reqData));
-                
+
                 System.out.println("DEBUG: Waiting for response...");
                 Object response = GcmClient.getInstance().waitForResponse();
                 System.out.println("DEBUG: Response received: " + response);
-                
+
                 boolean success = false;
-                
-                // Handle Message wrapper
+
                 if (response instanceof Message && ((Message)response).getType() == MessageType.PURCHASE_TOUR_RESPONSE) {
                     success = (boolean) ((Message)response).getData();
-                } 
-                // Handle raw Boolean (if client unwraps it)
+                }
+
                 else if (response instanceof Boolean) {
                     success = (Boolean) response;
                 } else {
                     System.err.println("DEBUG: Unexpected response type: " + response.getClass().getName());
                 }
-                
+
                 System.out.println("DEBUG: Purchase success: " + success);
-                
+
                 final boolean finalSuccess = success;
                 Platform.runLater(() -> {
                     if (finalSuccess) {
@@ -90,7 +86,7 @@ public class PaymentController {
                     }
                 });
 
-            } catch (Exception e) { 
+            } catch (Exception e) {
                 e.printStackTrace();
                 Platform.runLater(() -> showError("Connection Error: " + e.getMessage()));
             }

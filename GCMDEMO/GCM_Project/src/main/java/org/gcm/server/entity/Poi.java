@@ -3,9 +3,8 @@ package org.gcm.server.entity;
 import jakarta.persistence.*;
 import java.io.Serializable;
 
-// ✅ Make sure this import matches your MapEntity file location
 import org.gcm.server.entity.MapEntity;
-import org.gcm.server.entity.PoiCategory; // Ensure this is imported too
+import org.gcm.server.entity.PoiCategory;
 
 @Entity
 @Table(name = "poi")
@@ -31,20 +30,16 @@ public class Poi implements Serializable {
     @Column(name = "city_id")
     private Long cityId;
 
-    // ✅ FIXED: Using MapEntity
     @ManyToOne
     @JoinColumn(name = "map_id")
     private MapEntity map;
 
-    // ✅ Category (Required by DB)
     @ManyToOne
     @JoinColumn(name = "category_id")
     private PoiCategory category;
 
-    // --- CONSTRUCTORS ---
     public Poi() {}
 
-    // --- GETTERS & SETTERS ---
     public Long getPoiId() { return poiId; }
     public void setPoiId(Long poiId) { this.poiId = poiId; }
 
@@ -63,7 +58,6 @@ public class Poi implements Serializable {
     public Long getCityId() { return cityId; }
     public void setCityId(Long cityId) { this.cityId = cityId; }
 
-    // ✅ MapEntity Getters/Setters
     public MapEntity getMap() { return map; }
     public void setMap(MapEntity map) { this.map = map; }
 

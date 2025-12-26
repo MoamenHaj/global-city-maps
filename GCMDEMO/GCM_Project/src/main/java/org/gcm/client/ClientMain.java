@@ -12,7 +12,7 @@ public class ClientMain extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        // 1. تهيئة الاتصال بالسيرفر قبل فتح الواجهة
+
         try {
             GcmClient.initialize("localhost", 5555);
         } catch (IOException e) {
@@ -21,8 +21,6 @@ public class ClientMain extends Application {
             return;
         }
 
-        // 2. تحميل ملف FXML
-        // ملاحظة: المسار يبدأ بـ / ويشير إلى resources
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/LoginView.fxml"));
         Parent root = loader.load();
 
@@ -31,7 +29,6 @@ public class ClientMain extends Application {
         primaryStage.show();
     }
 
-    // إغلاق الاتصال عند إغلاق النافذة
     @Override
     public void stop() throws Exception {
         if (GcmClient.getInstance() != null) {

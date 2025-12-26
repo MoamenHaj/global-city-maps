@@ -32,31 +32,27 @@ public class LoginController {
         new Thread(() -> {
             try {
                 GcmClient client = GcmClient.getInstance();
-                // Send login request
+
                 String[] loginData = {user, pass};
                 client.sendRequest(new Message(MessageType.LOGIN_REQUEST, loginData));
 
-                // Wait for response
                 Object response = client.waitForResponse();
 
                 Platform.runLater(() -> {
-                    // DEBUG: Keep this to see what happens
+
                     if (response != null) {
                         System.out.println("DEBUG Check: " + response.getClass().getName());
                     }
 
-                    // --- FIX IS HERE ---
-                    // The console showed we are receiving 'UserDto', not 'Message'
                     if (response instanceof UserDto) {
                         UserDto loggedUser = (UserDto) response;
                         ClientSession.getInstance().setUser(loggedUser);
                         System.out.println("Login Successful: " + loggedUser.getUsername());
 
-                        // Proceed to next screen
                         loadMainView();
 
                     } else if (response instanceof Message) {
-                        // Handle case where server DOES send a Message wrapper (safety check)
+
                         Message msg = (Message) response;
                         if (msg.getData() instanceof UserDto) {
                             UserDto loggedUser = (UserDto) msg.getData();
@@ -66,7 +62,7 @@ public class LoginController {
                             lblStatus.setText("Login failed (Invalid Data).");
                         }
                     } else {
-                        // If response is null or unknown
+
                         lblStatus.setText("Invalid username or password.");
                     }
                 });
@@ -84,7 +80,6 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/RegisterView.fxml"));
             Parent root = loader.load();
 
-            // الحصول على الـ Stage الحالي
             Stage stage = (Stage) tfUsername.getScene().getWindow();
             stage.setScene(new Scene(root));
 
@@ -96,14 +91,12 @@ public class LoginController {
 
     private void loadMainView() {
         try {
-            // تحميل ملف الكتالوج
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/gcm/client/CatalogView.fxml"));
             Parent root = loader.load();
 
-            // الحصول على النافذة الحالية (Stage)
             Stage stage = (Stage) tfUsername.getScene().getWindow();
 
-            // تغيير المشهد
             stage.setTitle("GCM Catalog - Main Menu");
             stage.setScene(new Scene(root));
             stage.show();

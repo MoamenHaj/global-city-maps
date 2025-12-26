@@ -27,8 +27,7 @@ public class MapController {
     public void initialize() {
         mapView = new MapView();
         mapContainer.getChildren().add(mapView);
-        
-        // Bind map size to container
+
         mapView.prefWidthProperty().bind(mapContainer.widthProperty());
         mapView.prefHeightProperty().bind(mapContainer.heightProperty());
     }
@@ -44,8 +43,7 @@ public class MapController {
             try {
                 UserDto user = ClientSession.getInstance().getUser();
                 Long userId = (user != null) ? user.getId() : null;
-                
-                // Send GET_MAP_REQUEST
+
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_MAP_REQUEST, new Object[]{currentTour.getTourId(), userId}));
                 Object response = GcmClient.getInstance().waitForResponse();
 
@@ -74,7 +72,7 @@ public class MapController {
             }
         }).start();
     }
-    
+
     private void showError(String msg) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
@@ -86,9 +84,7 @@ public class MapController {
     @FXML
     public void handleBack() {
         try {
-            // Go back to CityToursView (we need city info, but we can go to Catalog for simplicity or pass CityDto)
-            // Ideally we should pass the previous scene or controller.
-            // For now, let's go to Catalog as a safe fallback.
+
             Stage stage = (Stage) lblTitle.getScene().getWindow();
             stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/org/gcm/client/CatalogView.fxml"))));
         } catch (IOException e) { e.printStackTrace(); }

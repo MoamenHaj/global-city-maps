@@ -1,10 +1,10 @@
 package org.gcm.client;
-import javafx.stage.Modality; // Don't forget this import!
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets; // ✅ Added Import
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -12,8 +12,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
 import org.gcm.common.Message;
 import org.gcm.common.dto.CityDto;
 import org.gcm.common.dto.PoiDto;
@@ -105,11 +103,11 @@ public class CityPoisController {
         new Thread(() -> {
             try {
                 UserDto user = ClientSession.getInstance().getUser();
-                // Send WORKER_UPDATE_REQUEST for DELETE action
+
                 Object[] reqData = { user.getId(), "POI", poi.getId(), "DELETE", "Request to delete POI: " + poi.getName() };
-                
+
                 GcmClient.getInstance().sendRequest(new Message(MessageType.WORKER_UPDATE_REQUEST, reqData));
-                
+
                 Platform.runLater(() -> {
                     System.out.println("Delete request sent for POI: " + poi.getName());
                 });
@@ -117,8 +115,6 @@ public class CityPoisController {
             } catch (Exception e) { e.printStackTrace(); }
         }).start();
     }
-
-
 
     private void openPoiEditor(PoiDto poi) {
         try {
@@ -128,19 +124,13 @@ public class CityPoisController {
             AddPoiController controller = loader.getController();
             controller.setPoiData(currentCity, poi);
 
-            // 🔴 OLD WAY (Replaces Main Window -> Caused the Bug)
-            // Stage stage = (Stage) lblCityName.getScene().getWindow();
-            // stage.setScene(new Scene(root));
-
-            // ✅ NEW WAY (Opens a Pop-up Window)
             Stage popupStage = new Stage();
             popupStage.setScene(new javafx.scene.Scene(root));
             popupStage.setTitle(poi == null ? "Add POI" : "Edit POI");
 
-            // This blocks the user from clicking the main window until they close the popup
             popupStage.initModality(Modality.APPLICATION_MODAL);
 
-            popupStage.show(); // Show the popup
+            popupStage.show();
 
         } catch (IOException e) {
             e.printStackTrace();

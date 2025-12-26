@@ -21,7 +21,6 @@ public class UserService {
     public UserDto login(String username, String password) {
         AppUser user = repository.findUserByUsername(username);
 
-        // In a real app, use BCrypt for passwords!
         if (user != null && user.getPassword().equals(password)) {
             return new UserDto(user.getUserId(), user.getUsername(), user.getEmail(), user.getRole());
         }
