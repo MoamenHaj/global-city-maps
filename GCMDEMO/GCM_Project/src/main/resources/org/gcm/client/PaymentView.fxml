@@ -8,13 +8,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: white; -fx-padding: 30; -fx-border-color: #ddd; -fx-border-width: 1;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.gcm.client.PaymentController">
+<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: white; -fx-padding: 30; -fx-border-color: #ddd; -fx-border-width: 1;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.gcm.client.ui.controllers.PaymentController">
 
     <Label text="Secure Payment" textFill="#0d1b2a">
         <font><Font name="System Bold" size="22.0" /></font>
     </Label>
 
-    <Label fx:id="lblTourInfo" text="Purchasing: Tour Name ($0.0)" textFill="#555"/>
+    <Label fx:id="lblTourInfo" text="Purchasing: Tour Name (0.0)" textFill="#555"/>
 
     <VBox spacing="5" maxWidth="300">
         <Label text="Card Number" textFill="#666" />

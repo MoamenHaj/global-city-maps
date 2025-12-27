@@ -14,9 +14,9 @@ public class TourDto implements Serializable {
     private List<String> poiNames = new ArrayList<>();
     private List<Long> poiIds = new ArrayList<>();
     
-    // ✅ NEW: Purchase Status
     private boolean isPurchased = false;
-
+    public TourDto() {
+    }
     public TourDto(Long tourId, Long cityId, String tourName, String description, double price, String duration) {
         this.tourId = tourId;
         this.cityId = cityId;
@@ -32,7 +32,12 @@ public class TourDto implements Serializable {
     public String getDescription() { return description; }
     public double getPrice() { return price; }
     public String getDuration() { return duration; }
-
+    public void setTourId(Long tourId) { this.tourId = tourId; }
+    public void setCityId(Long cityId) { this.cityId = cityId; }
+    public void setTourName(String tourName) { this.tourName = tourName; }
+    public void setDescription(String description) { this.description = description; }
+    public void setPrice(double price) { this.price = price; }
+    public void setDuration(String duration) { this.duration = duration; }
     public List<String> getPoiNames() { return poiNames; }
     public void setPoiNames(List<String> poiNames) { this.poiNames = poiNames; }
     

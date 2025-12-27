@@ -20,11 +20,9 @@ public class CityMap {
     @Column(name = "created_at")
     private Timestamp createdAt;
     
-    // ✅ Added map_title to satisfy DB constraint
     @Column(name = "map_title")
     private String mapTitle = "General Map";
     
-    // ✅ Added short_desc to satisfy DB constraint
     @Column(name = "short_desc")
     private String shortDesc = "Map Description";
 

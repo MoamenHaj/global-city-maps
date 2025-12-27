@@ -24,7 +24,8 @@ public class ModificationRequest {
     @Column(name = "change_type")
     private String changeType;
 
-    @Column(name = "new_data_json")
+    @Lob
+    @Column(name = "new_data_json", columnDefinition = "LONGTEXT")
     private String newDataJson;
 
     @Column(name = "status")
@@ -33,7 +34,6 @@ public class ModificationRequest {
     @Column(name = "request_date")
     private Timestamp requestDate;
 
-    // Constructors
     public ModificationRequest() {}
 
     public ModificationRequest(Long userId, String relatedEntity, Long relatedId, String changeType, String newDataJson, String status) {
@@ -46,7 +46,6 @@ public class ModificationRequest {
         this.requestDate = new Timestamp(System.currentTimeMillis());
     }
 
-    // Getters and Setters
     public Long getRequestId() { return requestId; }
     public void setRequestId(Long requestId) { this.requestId = requestId; }
 

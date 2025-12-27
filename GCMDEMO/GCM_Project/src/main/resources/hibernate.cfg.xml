@@ -16,7 +16,7 @@
         <mapping class="org.gcm.server.entity.Purchase"/>
         <mapping class="org.gcm.server.entity.MapEntity"/>
         <mapping class="org.gcm.server.entity.Tour"/>
-        <mapping class="org.gcm.server.entity.TourStop"/> <mapping class="org.gcm.server.entity.Poi"/>
+        <mapping class="org.gcm.server.entity.TourStop"/>
 
     </session-factory>
 </hibernate-configuration>

@@ -1,7 +1,7 @@
 package org.gcm.server.service;
 
 import org.gcm.common.dto.UserDto;
-import org.gcm.server.db.GcmRepository;
+import org.gcm.server.repo.GcmRepository;
 import org.gcm.server.entity.AppUser;
 import org.gcm.server.entity.CustomerProfile;
 
@@ -21,7 +21,6 @@ public class UserService {
     public UserDto login(String username, String password) {
         AppUser user = repository.findUserByUsername(username);
 
-        // In a real app, use BCrypt for passwords!
         if (user != null && user.getPassword().equals(password)) {
             return new UserDto(user.getUserId(), user.getUsername(), user.getEmail(), user.getRole());
         }

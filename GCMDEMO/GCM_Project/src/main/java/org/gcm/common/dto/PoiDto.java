@@ -11,26 +11,19 @@ public class PoiDto implements Serializable {
     private double lng;
     private int orderIndex;
 
-    // ✅ NEW FIELD: Link to the City
     private Long cityId;
 
-    // ... existing constructors ...
-    public PoiDto(Long poiId, String name, String description, double lat, double lng, int orderIndex) {
+    public PoiDto(Long poiId, String poiName, String description, double lat, double lng, Long cityId) {
         this.poiId = poiId;
-        this.name = name;
+        this.name = poiName;
         this.description = description;
         this.lat = lat;
         this.lng = lng;
-        this.orderIndex = orderIndex;
+        this.cityId = cityId;
     }
 
-    // ... existing getters ...
-
-    // ✅ ADD THESE FOR CITY ID
     public Long getCityId() { return cityId; }
     public void setCityId(Long cityId) { this.cityId = cityId; }
-
-    // ... existing getId, getName, etc. ...
     public Long getId() { return poiId; }
     public String getName() { return name; }
     public String getDescription() { return description; }

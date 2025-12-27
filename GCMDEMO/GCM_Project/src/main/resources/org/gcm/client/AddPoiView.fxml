@@ -11,7 +11,7 @@
 
 <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-padding: 30;"
       xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.gcm.client.AddPoiController">
+      fx:controller="org.gcm.client.ui.controllers.AddPoiController">
 
     <Label fx:id="lblTitle" text="Add New POI" textFill="#0d1b2a">
         <font><Font name="System Bold" size="22.0" /></font>

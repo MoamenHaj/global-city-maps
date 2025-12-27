@@ -17,11 +17,6 @@ public class City {
     @Column(name = "city_desc")
     private String cityDesc;
 
-    // Removed map_count and price because they might not exist in the 'city' table
-    // or are in different tables (like city_pricing).
-    // This ensures Hibernate can at least read the basic City data.
-
-    // Constructors
     public City() {}
 
     public City(String cityName, String cityDesc) {
@@ -29,7 +24,6 @@ public class City {
         this.cityDesc = cityDesc;
     }
 
-    // Getters and Setters
     public Long getCityId() { return cityId; }
     public void setCityId(Long cityId) { this.cityId = cityId; }
 

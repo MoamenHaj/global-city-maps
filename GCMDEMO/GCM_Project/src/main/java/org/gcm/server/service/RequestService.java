@@ -1,9 +1,12 @@
 package org.gcm.server.service;
+import com.google.gson.Gson;
+import org.gcm.common.dto.PoiDto;
+import org.gcm.common.dto.CityDto;
 
 import org.gcm.common.dto.ModificationRequestDto;
+import org.gcm.common.dto.TourDto;
 import org.gcm.server.common.JavaSerializer;
-import org.gcm.server.common.TourPayload;
-import org.gcm.server.db.GcmRepository;
+import org.gcm.server.repo.GcmRepository;
 import org.gcm.server.entity.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +14,7 @@ import java.util.List;
 public class RequestService {
     private static RequestService instance;
     private GcmRepository repository;
-
+    private final Gson gson = new Gson();
     private RequestService() { repository = GcmRepository.getInstance(); }
 
     public static RequestService getInstance() {
@@ -19,7 +22,6 @@ public class RequestService {
         return instance;
     }
 
-    // Worker creates a request
     public boolean createRequest(Long userId, String entity, Long relatedId, String action, String data) {
         ModificationRequest req = new ModificationRequest(userId, entity, relatedId, action, data, "PENDING");
         return repository.save(req);
@@ -48,12 +50,18 @@ public class RequestService {
 
         boolean success = false;
 
-        if ("TOUR".equalsIgnoreCase(req.getRelatedEntity())) {
-            success = handleTourRequest(req);
-        } else if ("CITY".equalsIgnoreCase(req.getRelatedEntity())) {
-            success = true; // Placeholder for City logic
-        } else if ("POI".equalsIgnoreCase(req.getRelatedEntity())) {
-            success = true; // Placeholder for POI logic
+
+        if ("DELETE".equalsIgnoreCase(req.getChangeType())) {
+            success = handleDelete(req);
+        } else {
+
+            if ("TOUR".equalsIgnoreCase(req.getRelatedEntity())) {
+                success = handleTourRequest(req);
+            } else if ("CITY".equalsIgnoreCase(req.getRelatedEntity())) {
+                success = handleCityRequest(req);
+            } else if ("POI".equalsIgnoreCase(req.getRelatedEntity())) {
+                success = handlePoiRequest(req);
+            }
         }
 
         if (success) {
@@ -64,6 +72,36 @@ public class RequestService {
         return success;
     }
 
+    private boolean handleDelete(ModificationRequest req) {
+        Long id = req.getRelatedId();
+        if (id == null) return false;
+
+        String entity = req.getRelatedEntity();
+
+        if ("TOUR".equalsIgnoreCase(entity)) {
+            Tour t = repository.findById(Tour.class, id);
+            return (t != null) && repository.delete(t);
+        }
+
+        if ("POI".equalsIgnoreCase(entity)) {
+            Poi p = repository.findById(Poi.class, id);
+            if (p == null) return false;
+            try {
+                return repository.delete(p);
+            } catch (Exception e) {
+
+                System.err.println("❌ Cannot delete POI ID " + id + ": It is part of an existing Tour.");
+                return false;
+            }
+        }
+
+        if ("CITY".equalsIgnoreCase(entity)) {
+            City c = repository.findById(City.class, id);
+            return (c != null) && repository.delete(c);
+        }
+
+        return false;
+    }
     public boolean rejectRequest(Long requestId) {
         ModificationRequest req = repository.findById(ModificationRequest.class, requestId);
         if (req != null) {
@@ -75,60 +113,109 @@ public class RequestService {
         return false;
     }
 
-    // --- CRASH-PROOF LOGIC HANDLER ---
-
     private boolean handleTourRequest(ModificationRequest req) {
         String rawData = req.getNewDataJson();
-        if (rawData == null) return false;
+        if (rawData == null || rawData.isEmpty()) return false;
 
-        // 🛡️ SECURITY CHECK: Base64 alphabet does NOT contain colons (:).
-        // If we see a colon, we KNOW it is the old Legacy Format (e.g. "1::Jerusalem::...").
+        try {
+            Object obj = JavaSerializer.fromString(rawData);
 
-        boolean isLegacy = rawData.contains(":");
+            if (!(obj instanceof TourDto dto)) return false;
 
-        if (isLegacy) {
-            // --- PATH A: LEGACY FORMAT (Split String) ---
-            System.out.println("⚠️ Parsing Legacy Data: " + rawData);
-            try {
-                String[] parts = rawData.split("::");
-                if (parts.length >= 4) {
-                    Tour tour = new Tour(
-                            Long.parseLong(parts[0]),     // City ID
-                            parts[1],                     // Name
-                            parts[2],                     // Desc
-                            Double.parseDouble(parts[3])  // Price
-                    );
 
-                    // Legacy requests didn't support stops well, so we ignore them or parse if present
-                    return repository.save(tour);
-                }
-            } catch (Exception ex) {
-                System.err.println("❌ Failed to parse legacy data: " + ex.getMessage());
+            CatalogService catalog = CatalogService.getInstance();
+
+            if ("UPDATE".equalsIgnoreCase(req.getChangeType())) {
+                if (req.getRelatedId() == null || req.getRelatedId() <= 0) return false;
+
+                dto.setTourId(req.getRelatedId());
+                catalog.addTour(dto);
+                return true;
             }
-        } else {
-            // --- PATH B: NEW OBJECT FORMAT (Java Serializer) ---
-            System.out.println("📦 Parsing Java Object...");
-            try {
-                Object obj = JavaSerializer.fromString(rawData);
 
-                if (obj instanceof TourPayload) {
-                    TourPayload data = (TourPayload) obj;
-                    Tour tour = new Tour(data.getCityId(), data.getTourName(), data.getDescription(), data.getPrice());
+            catalog.addTour(dto);
+            return true;
 
-                    // Add Stops logic
-                    if (data.getPoiIds() != null) {
-                        for (Long pid : data.getPoiIds()) {
-                            Poi p = repository.findById(Poi.class, pid);
-                            if (p != null) tour.addStop(p, 30);
-                        }
-                    }
-                    return repository.save(tour);
-                }
-            } catch (Exception e) {
-                System.err.println("❌ Failed to deserialize object: " + e.getMessage());
-            }
+        } catch (Exception e) {
+            System.err.println("❌ Tour approve error: " + e.getMessage());
+            e.printStackTrace();
+            return false;
         }
+    }
 
+
+
+    private boolean handleCityRequest(ModificationRequest req) {
+        String rawData = req.getNewDataJson();
+        try {
+            Object obj = JavaSerializer.fromString(rawData);
+
+            if (obj instanceof CityDto) {
+                CityDto dto = (CityDto) obj;
+
+                if ("UPDATE".equalsIgnoreCase(req.getChangeType())) {
+                    City existing = repository.findById(City.class, req.getRelatedId());
+                    if (existing != null) {
+                        existing.setCityName(dto.getCityName());
+                        existing.setCityDesc(dto.getDescription());
+                        return repository.update(existing);
+                    }
+                } else {
+                    City newCity = new City(dto.getCityName(), dto.getDescription());
+                    return repository.save(newCity);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("❌ City Serialization Error: " + e.getMessage());
+        }
         return false;
     }
+
+    private boolean handlePoiRequest(ModificationRequest req) {
+        String rawData = req.getNewDataJson();
+        if (rawData == null || rawData.isEmpty()) return false;
+
+        try {
+            Object obj = JavaSerializer.fromString(rawData);
+
+            if (obj instanceof PoiDto) {
+                PoiDto dto = (PoiDto) obj;
+
+                if ("UPDATE".equalsIgnoreCase(req.getChangeType())) {
+                    Poi existing = repository.findById(Poi.class, req.getRelatedId());
+                    if (existing != null) {
+                        existing.setPoiName(dto.getName());
+                        existing.setDescription(dto.getDescription());
+                        existing.setLat(dto.getLat());
+                        existing.setLng(dto.getLng());
+                        return repository.update(existing);
+                    }
+                } else {
+                    Poi newPoi = new Poi();
+                    newPoi.setPoiName(dto.getName());
+                    newPoi.setDescription(dto.getDescription());
+                    newPoi.setLat(dto.getLat());
+                    newPoi.setLng(dto.getLng());
+                    newPoi.setCityId(dto.getCityId());
+
+                    PoiCategory defaultCat = repository.findById(PoiCategory.class, 1L);
+                    newPoi.setCategory(defaultCat);
+
+                    MapEntity defaultMap = repository.findById(MapEntity.class, 1L);
+                    if (defaultMap != null) {
+                        newPoi.setMap(defaultMap);
+                    } else {
+                        System.err.println("❌ Error: Default Map ID 1 not found.");
+                        return false;
+                    }
+
+                    return repository.save(newPoi);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("❌ POI Serialization Error: " + e.getMessage());
+        }
+        return false;
+    }
+
 }
