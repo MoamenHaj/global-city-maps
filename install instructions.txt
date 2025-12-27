@@ -1,0 +1,16 @@
+Architecture (3-Tier) :
+1-Presentation Layer – JavaFX client (UI & controllers)
+2- Application Layer – Server routing, handlers, and services Data Layer.
+3-MySQL database with Hibernate ORM.
+Getting the Project Clone the repository using Git and navigate to the project directory. 
+Database Setup (MySQL Only):
+
+Create schema: CREATE DATABASE gcm;
+Import database using MySQL Workbench: Server ® Data Import ® Import from Dump Project Folder ® select refineddb2sql ® target schema gcm. Hibernate Configuration Update database credentials in hibernate.properties before running the system. Running Order:
+1-start database first (using MySQL).
+2-Start the server by running: src ® main ® java ® org ® gcm ® server ® app ® ServerMain
+
+3-After the server is running, start the client by running: src ® main ® java ® org ® gcm ® client ® app ® AppLauncher 
+Notes:
+1-to run the application in the right way the database should be used at first,then the server,the the app launcher. 
+2-Tours and POIs are linked via the tour_stop table.
