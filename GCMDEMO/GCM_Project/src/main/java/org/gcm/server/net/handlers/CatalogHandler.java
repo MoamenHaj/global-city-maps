@@ -1,0 +1,56 @@
+package org.gcm.server.net.handlers;
+
+import org.gcm.common.Message;
+import org.gcm.common.dto.TourDto;
+import org.gcm.common.enums.MessageType;
+import org.gcm.common.ocsf.ConnectionToClient;
+import org.gcm.server.service.CatalogService;
+
+public class CatalogHandler {
+
+    private final CatalogService catalogService;
+
+    public CatalogHandler(CatalogService catalogService) {
+        this.catalogService = catalogService;
+    }
+
+    public void handleGetCatalog(Message request, ConnectionToClient client) {
+        HandlerUtil.safeSend(client,
+                new Message(MessageType.GET_CATALOG_RESPONSE, catalogService.getCatalog())
+        );
+    }
+
+    public void handleGetCityTours(Message request, ConnectionToClient client) {
+        if (request.getData() instanceof Long) {
+            HandlerUtil.safeSend(client,
+                    new Message(MessageType.GET_CITY_TOURS_RESPONSE,
+                            catalogService.getCityTours((Long) request.getData(), null))
+            );
+        } else if (request.getData() instanceof Object[]) {
+            Object[] params = (Object[]) request.getData();
+            HandlerUtil.safeSend(client,
+                    new Message(MessageType.GET_CITY_TOURS_RESPONSE,
+                            catalogService.getCityTours((Long) params[0], (Long) params[1]))
+            );
+        }
+    }
+
+    public void handleGetCityPois(Message request, ConnectionToClient client) {
+        Long cityIdForPois = (Long) request.getData();
+        HandlerUtil.safeSend(client,
+                new Message(MessageType.GET_CITY_POIS_RESPONSE, catalogService.getCityPois(cityIdForPois))
+        );
+    }
+
+    public void handleAddTour(Message request, ConnectionToClient client) {
+        TourDto tourDto = (TourDto) request.getData();
+        catalogService.addTour(tourDto);
+        HandlerUtil.safeSend(client, new Message(MessageType.ADD_TOUR_RESPONSE, true));
+    }
+
+    public void handleUpdateTour(Message request, ConnectionToClient client) {
+        TourDto dtoToUpdate = (TourDto) request.getData();
+        boolean ok = catalogService.updateTour(dtoToUpdate);
+        HandlerUtil.safeSend(client, new Message(MessageType.UPDATE_TOUR_RESPONSE, ok));
+    }
+}
