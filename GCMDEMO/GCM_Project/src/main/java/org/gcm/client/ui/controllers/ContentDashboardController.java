@@ -78,7 +78,7 @@ public class ContentDashboardController {
         new Thread(() -> {
             try {
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_PENDING_REQUESTS, null));
-                Object response = GcmClient.getInstance().waitForResponse();
+                Object response = GcmClient.getInstance().waitForResponse(5000);
                 
                 List<ModificationRequestDto> requests = null;
                 if (response instanceof Message && ((Message)response).getType() == MessageType.GET_PENDING_REQUESTS_RESPONSE) {
@@ -150,7 +150,7 @@ public class ContentDashboardController {
         try {
             GcmClient.getInstance().sendRequest(new Message(MessageType.GET_CATALOG_REQUEST, null));
 
-            Object response = GcmClient.getInstance().waitForResponse();
+            Object response = GcmClient.getInstance().waitForResponse(5000);
 
             if (response instanceof java.util.List) {
                 List<CityDto> cities = (List<CityDto>) response;

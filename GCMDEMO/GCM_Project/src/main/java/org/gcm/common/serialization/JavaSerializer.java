@@ -1,4 +1,4 @@
-package org.gcm.server.common;
+package org.gcm.common.serialization;
 
 import java.io.*;
 import java.util.Base64;

@@ -40,7 +40,7 @@ public class CityEditController {
         new Thread(() -> {
             try {
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_CITY_TOURS, currentCity.getCityId()));
-                Object response = GcmClient.getInstance().waitForResponse();
+                Object response = GcmClient.getInstance().waitForResponse(5000);
 
                 List<TourDto> tours = null;
                 if (response instanceof Message && ((Message)response).getType() == MessageType.GET_CITY_TOURS_RESPONSE) {

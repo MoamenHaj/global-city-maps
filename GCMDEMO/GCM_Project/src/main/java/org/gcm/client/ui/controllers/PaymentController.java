@@ -59,7 +59,7 @@ public class PaymentController {
 
 
                 System.out.println("DEBUG: Waiting for response...");
-                Object response = GcmClient.getInstance().waitForResponse();
+                Object response = GcmClient.getInstance().waitForResponse(5000); // 5 seconds
                 System.out.println("DEBUG: Response received: " + response);
 
                 boolean success = false;

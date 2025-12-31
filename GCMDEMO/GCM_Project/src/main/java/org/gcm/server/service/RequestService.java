@@ -5,7 +5,7 @@ import org.gcm.common.dto.CityDto;
 
 import org.gcm.common.dto.ModificationRequestDto;
 import org.gcm.common.dto.TourDto;
-import org.gcm.server.common.JavaSerializer;
+import org.gcm.common.serialization.JavaSerializer;
 import org.gcm.server.repo.GcmRepository;
 import org.gcm.server.entity.*;
 import java.util.ArrayList;
@@ -90,7 +90,7 @@ public class RequestService {
                 return repository.delete(p);
             } catch (Exception e) {
 
-                System.err.println("❌ Cannot delete POI ID " + id + ": It is part of an existing Tour.");
+                System.err.println("Cannot delete POI ID " + id + ": It is part of an existing Tour.");
                 return false;
             }
         }
@@ -107,7 +107,7 @@ public class RequestService {
         if (req != null) {
             req.setStatus("REJECTED");
             repository.update(req);
-            System.out.println("⛔ Request " + requestId + " REJECTED.");
+            System.out.println("Request " + requestId + " REJECTED.");
             return true;
         }
         return false;
@@ -119,25 +119,18 @@ public class RequestService {
 
         try {
             Object obj = JavaSerializer.fromString(rawData);
-
             if (!(obj instanceof TourDto dto)) return false;
-
-
             CatalogService catalog = CatalogService.getInstance();
-
             if ("UPDATE".equalsIgnoreCase(req.getChangeType())) {
                 if (req.getRelatedId() == null || req.getRelatedId() <= 0) return false;
 
                 dto.setTourId(req.getRelatedId());
-                catalog.addTour(dto);
-                return true;
+                return catalog.updateTour(dto);
             }
-
             catalog.addTour(dto);
             return true;
-
         } catch (Exception e) {
-            System.err.println("❌ Tour approve error: " + e.getMessage());
+            System.err.println("Tour approve error: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
@@ -149,26 +142,20 @@ public class RequestService {
         String rawData = req.getNewDataJson();
         try {
             Object obj = JavaSerializer.fromString(rawData);
+            if (!(obj instanceof CityDto dto)) return false;
 
-            if (obj instanceof CityDto) {
-                CityDto dto = (CityDto) obj;
+            CatalogService catalog = CatalogService.getInstance();
 
-                if ("UPDATE".equalsIgnoreCase(req.getChangeType())) {
-                    City existing = repository.findById(City.class, req.getRelatedId());
-                    if (existing != null) {
-                        existing.setCityName(dto.getCityName());
-                        existing.setCityDesc(dto.getDescription());
-                        return repository.update(existing);
-                    }
-                } else {
-                    City newCity = new City(dto.getCityName(), dto.getDescription());
-                    return repository.save(newCity);
-                }
+            if ("UPDATE".equalsIgnoreCase(req.getChangeType())) {
+                return catalog.updateCity(req.getRelatedId(), dto);
+            } else {
+                return catalog.addCity(dto);
             }
+
         } catch (Exception e) {
-            System.err.println("❌ City Serialization Error: " + e.getMessage());
+            System.err.println(" City Serialization Error: " + e.getMessage());
+            return false;
         }
-        return false;
     }
 
     private boolean handlePoiRequest(ModificationRequest req) {
@@ -177,45 +164,21 @@ public class RequestService {
 
         try {
             Object obj = JavaSerializer.fromString(rawData);
+            if (!(obj instanceof PoiDto dto)) return false;
 
-            if (obj instanceof PoiDto) {
-                PoiDto dto = (PoiDto) obj;
+            CatalogService catalog = CatalogService.getInstance();
 
-                if ("UPDATE".equalsIgnoreCase(req.getChangeType())) {
-                    Poi existing = repository.findById(Poi.class, req.getRelatedId());
-                    if (existing != null) {
-                        existing.setPoiName(dto.getName());
-                        existing.setDescription(dto.getDescription());
-                        existing.setLat(dto.getLat());
-                        existing.setLng(dto.getLng());
-                        return repository.update(existing);
-                    }
-                } else {
-                    Poi newPoi = new Poi();
-                    newPoi.setPoiName(dto.getName());
-                    newPoi.setDescription(dto.getDescription());
-                    newPoi.setLat(dto.getLat());
-                    newPoi.setLng(dto.getLng());
-                    newPoi.setCityId(dto.getCityId());
-
-                    PoiCategory defaultCat = repository.findById(PoiCategory.class, 1L);
-                    newPoi.setCategory(defaultCat);
-
-                    MapEntity defaultMap = repository.findById(MapEntity.class, 1L);
-                    if (defaultMap != null) {
-                        newPoi.setMap(defaultMap);
-                    } else {
-                        System.err.println("❌ Error: Default Map ID 1 not found.");
-                        return false;
-                    }
-
-                    return repository.save(newPoi);
-                }
+            if ("UPDATE".equalsIgnoreCase(req.getChangeType())) {
+                return catalog.updatePoi(req.getRelatedId(), dto);
+            } else {
+                return catalog.addPoi(dto);
             }
+
         } catch (Exception e) {
-            System.err.println("❌ POI Serialization Error: " + e.getMessage());
+            System.err.println(" POI Serialization Error: " + e.getMessage());
+            return false;
         }
-        return false;
     }
+
 
 }

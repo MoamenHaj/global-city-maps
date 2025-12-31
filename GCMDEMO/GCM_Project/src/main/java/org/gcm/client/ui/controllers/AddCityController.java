@@ -11,6 +11,7 @@ import org.gcm.common.Message;
 import org.gcm.common.dto.CityDto;
 import org.gcm.common.dto.UserDto;
 import org.gcm.common.enums.MessageType;
+import org.gcm.common.serialization.JavaSerializer;
 
 import java.io.IOException;
 
@@ -49,7 +50,7 @@ public class AddCityController {
 
         CityDto cityData = new CityDto(cityIdToEdit, name, desc, 0, 0.0, "$");
 
-        String payload = org.gcm.server.common.JavaSerializer.toString(cityData);
+        String payload = JavaSerializer.toString(cityData);
 
         String action = (cityIdToEdit == null) ? "CREATE" : "UPDATE";
         Long relatedId = cityIdToEdit;
@@ -59,7 +60,7 @@ public class AddCityController {
         new Thread(() -> {
             GcmClient.getInstance().sendRequest(new Message(MessageType.WORKER_UPDATE_REQUEST, reqData));
 
-            Object response = GcmClient.getInstance().waitForResponse();
+            Object response = GcmClient.getInstance().waitForResponse(5000);
 
             javafx.application.Platform.runLater(() -> {
                 if (response instanceof Message) {

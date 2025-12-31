@@ -57,7 +57,7 @@ public class CatalogController {
         new Thread(() -> {
             try {
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_CATALOG_REQUEST, null));
-                Object response = GcmClient.getInstance().waitForResponse();
+                Object response = GcmClient.getInstance().waitForResponse(5000);
 
                 if (response instanceof Message) {
                     Message msg = (Message) response;

@@ -9,7 +9,10 @@ public class ServerMain {
         int port = 5555;
 
         GcmServer server = new GcmServer(port);
-
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("Shutting down...");
+            org.gcm.server.repo.GcmRepository.getInstance().close();
+        }));
         try {
             server.listen();
             System.out.println(" Server is running and listening on port " + port);

@@ -18,11 +18,11 @@ public class ClientTest {
             client.sendRequest(request);
 
             System.out.println("⏳ Waiting for server response...");
-            Object response = client.waitForResponse();
+            Object response = client.waitForResponse(5000);
 
             if (response instanceof List) {
                 List<CityDto> cities = (List<CityDto>) response;
-                System.out.println("\n✅ Catalog Received:");
+                System.out.println("\n Catalog Received:");
                 for (CityDto city : cities) {
                     System.out.println(city.toString());
                 }

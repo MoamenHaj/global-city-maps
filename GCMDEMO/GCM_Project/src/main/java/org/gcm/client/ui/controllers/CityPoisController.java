@@ -39,7 +39,7 @@ public class CityPoisController {
         new Thread(() -> {
             try {
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_CITY_POIS, currentCity.getCityId()));
-                Object response = GcmClient.getInstance().waitForResponse();
+                Object response = GcmClient.getInstance().waitForResponse(5000);
 
                 List<PoiDto> pois = null;
                 if (response instanceof Message && ((Message)response).getType() == MessageType.GET_CITY_POIS_RESPONSE) {

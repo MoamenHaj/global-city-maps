@@ -10,7 +10,7 @@ import org.gcm.common.Message;
 import org.gcm.common.dto.CityDto;
 import org.gcm.common.dto.PoiDto;
 import org.gcm.common.enums.MessageType;
-import org.gcm.server.common.JavaSerializer;
+import org.gcm.common.serialization.JavaSerializer;
 
 import java.io.IOException;
 
@@ -127,7 +127,7 @@ public class AddPoiController {
             if (stage != null) {
                 stage.close();
             } else {
-                System.err.println("❌ Could not find stage to close!");
+                System.err.println("Could not find stage to close!");
             }
         } catch (Exception e) {
             e.printStackTrace();

@@ -4,7 +4,8 @@ public enum MessageType {
 
     GET_CATALOG_REQUEST,
     UPDATE_PRICE_REQUEST,
-
+    GET_DAILY_STATISTICS_REQUEST,
+    GET_DAILY_STATISTICS_RESPONSE,
     // --- Server Responses (ردود السيرفر) ---
     GET_CATALOG_RESPONSE,
     UPDATE_PRICE_RESPONSE,

@@ -39,7 +39,7 @@ public class LoginController {
                 client.sendRequest(new Message(MessageType.LOGIN_REQUEST, loginData));
 
 
-                Object response = client.waitForResponse();
+                Object response = client.waitForResponse(5000);
 
                 Platform.runLater(() -> {
 

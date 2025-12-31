@@ -47,7 +47,7 @@ public class MapController {
                     new Message(MessageType.GET_MAP_REQUEST, new Object[]{currentTour.getTourId(), userId})
             );
 
-            Object response = GcmClient.getInstance().waitForResponse();
+            Object response = GcmClient.getInstance().waitForResponse(5000);
             if (response instanceof MapResponseDto mapData) {
                 if (mapData.getPois() != null && !mapData.getPois().isEmpty()) {
                     mapView.setPois(mapData.getPois());

@@ -45,7 +45,7 @@ public class CityToursController {
                 
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_CITY_TOURS, new Object[]{currentCity.getCityId(), userId}));
                 
-                Object response = GcmClient.getInstance().waitForResponse();
+                Object response = GcmClient.getInstance().waitForResponse(5000);
 
                 List<TourDto> tours = null;
 

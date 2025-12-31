@@ -5,6 +5,7 @@ import org.gcm.common.enums.MessageType;
 import org.gcm.common.ocsf.ConnectionToClient;
 import org.gcm.server.entity.AppUser;
 import org.gcm.server.repo.GcmRepository;
+import org.gcm.server.service.PurchaseService;
 
 public class PurchaseHandler {
 
@@ -25,13 +26,17 @@ public class PurchaseHandler {
             return;
         }
 
-        boolean success = repository.purchaseTour(pUserId, pTourId);
+        boolean success = purchaseService.purchaseTour(pUserId, pTourId);
         HandlerUtil.safeSend(client, new Message(MessageType.PURCHASE_TOUR_RESPONSE, success));
     }
 
+    private final PurchaseService purchaseService = PurchaseService.getInstance();
+
     public void handlePurchaseReport(Message request, ConnectionToClient client) {
         HandlerUtil.safeSend(client,
-                new Message(MessageType.GET_PURCHASE_REPORT_RESPONSE, repository.getPurchaseReport())
+                new Message(MessageType.GET_PURCHASE_REPORT_RESPONSE, purchaseService.getPurchaseReport())
         );
     }
+
 }
+

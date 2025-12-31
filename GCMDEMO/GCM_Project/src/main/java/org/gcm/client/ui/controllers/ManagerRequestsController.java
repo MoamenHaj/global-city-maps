@@ -52,7 +52,7 @@ public class ManagerRequestsController {
             try {
                 GcmClient client = GcmClient.getInstance();
                 client.sendRequest(new Message(MessageType.GET_PENDING_REQUESTS, null));
-                Object response = client.waitForResponse();
+                Object response = client.waitForResponse(5000);
                 
                 System.out.println("DEBUG: Client received response type: " + (response == null ? "NULL" : response.getClass().getName()));
 
@@ -94,7 +94,7 @@ public class ManagerRequestsController {
         new Thread(() -> {
             try {
                 GcmClient.getInstance().sendRequest(new Message(type, selected.getRequestId()));
-                Object response = GcmClient.getInstance().waitForResponse();
+                Object response = GcmClient.getInstance().waitForResponse(5000);
                 
                 boolean success = false;
                 if (response instanceof Message) {

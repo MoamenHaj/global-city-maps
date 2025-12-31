@@ -15,7 +15,7 @@ import org.gcm.common.dto.CityDto;
 import org.gcm.common.dto.PoiDto;
 import org.gcm.common.dto.TourDto;
 import org.gcm.common.enums.MessageType;
-import org.gcm.server.common.JavaSerializer;
+import org.gcm.common.serialization.JavaSerializer;
 
 import java.io.IOException;
 import java.util.ArrayList;

@@ -15,8 +15,8 @@ public class GcmServer extends AbstractServer {
     private final CatalogService catalogService;
     private final RequestService requestService;
     private final MapService mapService;
-    private final StatisticsService statisticsService;
-
+    private StatisticsService statisticsService;
+    private final StatisticsHandler statisticsHandler = new StatisticsHandler(StatisticsService.getInstance());
     private final AuthHandler authHandler;
     private final CatalogHandler catalogHandler;
     private final RequestHandler requestHandler;
@@ -27,6 +27,7 @@ public class GcmServer extends AbstractServer {
         super(port);
 
         this.repository = GcmRepository.getInstance();
+
 
         this.userService = UserService.getInstance();
         this.catalogService = CatalogService.getInstance();
@@ -71,8 +72,8 @@ public class GcmServer extends AbstractServer {
                 case GET_MAP_REQUEST -> mapHandler.handleGetMap(request, client);
                 case PURCHASE_TOUR_REQUEST -> purchaseHandler.handlePurchase(request, client);
                 case GET_PURCHASE_REPORT -> purchaseHandler.handlePurchaseReport(request, client);
-
-                default -> System.out.println("⚠️ Unknown Request: " + request.getType());
+                case GET_DAILY_STATISTICS_REQUEST -> statisticsHandler.handle(request, client);
+                default -> System.out.println("Unknown Request: " + request.getType());
             }
         } catch (Exception e) {
             e.printStackTrace();

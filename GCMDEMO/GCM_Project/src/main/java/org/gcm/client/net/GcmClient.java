@@ -17,7 +17,7 @@ public class GcmClient extends AbstractClient {
     private GcmClient(String host, int port) throws IOException {
         super(host, port);
         openConnection();
-        System.out.println("✅ Client connected to server on " + host + ":" + port);
+        System.out.println("Client connected to server on " + host + ":" + port);
     }
 
     public static void initialize(String host, int port) throws IOException {
@@ -61,20 +61,27 @@ public class GcmClient extends AbstractClient {
             isWaitingForResponse = true;
             sendToServer(message);
         } catch (IOException e) {
-            System.err.println("❌ Failed to send message to server.");
+            System.err.println("Failed to send message to server.");
             e.printStackTrace();
         }
     }
 
-    public Object waitForResponse() {
+    public Object waitForResponse(long timeoutMs) {
+        long start = System.currentTimeMillis();
         while (isWaitingForResponse) {
+            if (System.currentTimeMillis() - start > timeoutMs) {
+                isWaitingForResponse = false;
+                throw new RuntimeException("Timeout waiting for server response.");
+            }
             try {
-                Thread.sleep(100);
+                Thread.sleep(50);
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Interrupted while waiting for response", e);
             }
         }
         return lastResponse;
     }
+
 }
 

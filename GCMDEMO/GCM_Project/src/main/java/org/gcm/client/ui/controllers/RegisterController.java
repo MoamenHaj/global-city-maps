@@ -52,7 +52,7 @@ public class RegisterController {
 
                 client.sendRequest(new Message(MessageType.REGISTER_REQUEST, regData));
 
-                Object response = client.waitForResponse();
+                Object response = client.waitForResponse(5000);
 
                 boolean success = (Boolean) response;
 

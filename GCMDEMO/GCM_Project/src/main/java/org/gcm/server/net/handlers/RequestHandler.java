@@ -1,12 +1,11 @@
 package org.gcm.server.net.handlers;
 
 import org.gcm.common.Message;
-import org.gcm.server.common.JavaSerializer;
+import org.gcm.common.serialization.JavaSerializer;
 import org.gcm.common.dto.CityDto;
 import org.gcm.common.dto.PoiDto;
 import org.gcm.common.enums.MessageType;
 import org.gcm.common.ocsf.ConnectionToClient;
-import org.gcm.server.common.JavaSerializer; // ✅ keep this one if that's your real path
 import org.gcm.server.service.RequestService;
 
 public class RequestHandler {

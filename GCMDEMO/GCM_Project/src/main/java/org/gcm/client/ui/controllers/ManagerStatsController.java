@@ -67,7 +67,7 @@ public class ManagerStatsController {
         new Thread(() -> {
             try {
                 GcmClient.getInstance().sendRequest(new Message(MessageType.GET_PURCHASE_REPORT, null));
-                Object response = GcmClient.getInstance().waitForResponse();
+                Object response = GcmClient.getInstance().waitForResponse(5000);
 
                 List<PurchaseReportDto> report = null;
                 if (response instanceof Message && ((Message)response).getType() == MessageType.GET_PURCHASE_REPORT_RESPONSE) {

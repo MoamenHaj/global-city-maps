@@ -28,8 +28,17 @@ public class MapHandler {
 
             MapResponseDto response = mapService.getMapForTour(tId, userEntity);
             HandlerUtil.safeSend(client, new Message(MessageType.GET_MAP_RESPONSE, response));
+
+        } catch (IllegalAccessException e) {
+            HandlerUtil.safeSend(client, new Message(MessageType.ERROR_RESPONSE, e.getMessage()));
+
         } catch (Exception e) {
             e.printStackTrace();
+            HandlerUtil.safeSend(client, new Message(
+                    MessageType.ERROR_RESPONSE,
+                    "Failed to load map: " + e.getMessage()
+            ));
         }
     }
+
 }

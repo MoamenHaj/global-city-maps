@@ -3,7 +3,6 @@ import org.gcm.server.entity.MapEntity; // <--- CRITICAL
 import org.gcm.common.dto.CityDto;
 import org.gcm.common.dto.PoiDto;
 import org.gcm.common.dto.TourDto;
-import org.gcm.server.config.hibernate.HibernateUtil;
 import org.gcm.server.repo.GcmRepository;
 import org.gcm.server.entity.*;
 import org.hibernate.Session;
@@ -118,7 +117,7 @@ public class CatalogService {
 
 
     public void addTour(TourDto tourDto) {
-        Session session = HibernateUtil.getSessionFactory().openSession();
+        Session session = repository.openSession();
         Transaction tx = null;
 
         try {
@@ -170,77 +169,97 @@ public class CatalogService {
         return dtos;
     }
 
-   public void addCity(CityDto cityDto) {
-        Session session = HibernateUtil.getSessionFactory().openSession();
+    // CatalogService.java
+
+    public boolean addCity(CityDto dto) {
         Transaction tx = null;
-        try {
+        try (Session session = repository.openSession()) {
             tx = session.beginTransaction();
-            City cityEntity = new City();
-            cityEntity.setCityName(cityDto.getCityName());
-            cityEntity.setCityDesc(cityDto.getDescription());
-            session.save(cityEntity);
+
+            City city = new City(dto.getCityName(), dto.getDescription());
+            session.persist(city);
+
             tx.commit();
-            System.out.println("✅ City added: " + cityEntity.getCityName());
+            return true;
         } catch (Exception e) {
             if (tx != null) tx.rollback();
             e.printStackTrace();
-        } finally {
-            session.close();
+            return false;
         }
     }
 
-    public void addPoi(PoiDto poiDto) {
-        Session session = HibernateUtil.getSessionFactory().openSession();
+    public boolean updateCity(Long cityId, CityDto dto) {
         Transaction tx = null;
-
-        try {
+        try (Session session = repository.openSession()) {
             tx = session.beginTransaction();
 
-            Poi poiEntity = new Poi();
-            poiEntity.setPoiName(poiDto.getName());
-            poiEntity.setDescription(poiDto.getDescription());
-            poiEntity.setLat(poiDto.getLat());
-            poiEntity.setLng(poiDto.getLng());
+            City existing = session.get(City.class, cityId);
+            if (existing == null) return false;
 
-            City city = session.get(City.class, poiDto.getCityId());
-            if (city != null) {
-                poiEntity.setCityId(city.getCityId());
-            }
-
-            PoiCategory defaultCategory = session.get(PoiCategory.class, 1L);
-            if (defaultCategory == null) {
-                defaultCategory = new PoiCategory();
-                defaultCategory.setCategoryName("General");
-                session.save(defaultCategory);
-            }
-            poiEntity.setCategory(defaultCategory);
-
-            List<MapEntity> maps = session.createQuery("FROM MapEntity", MapEntity.class)
-                    .setMaxResults(1)
-                    .list();
-
-            MapEntity mapToUse;
-            if (!maps.isEmpty()) {
-                mapToUse = maps.get(0);
-            } else {
-                mapToUse = new MapEntity();
-                mapToUse.setProvider("Google");
-                mapToUse.setZoom(10);
-                session.save(mapToUse);
-            }
-
-            poiEntity.setMap(mapToUse);
-
-            session.save(poiEntity);
+            existing.setCityName(dto.getCityName());
+            existing.setCityDesc(dto.getDescription());
 
             tx.commit();
-            System.out.println("✅ POI Added successfully!");
-
+            return true;
         } catch (Exception e) {
             if (tx != null) tx.rollback();
             e.printStackTrace();
-        } finally {
-            session.close();
+            return false;
         }
     }
+
+    public boolean addPoi(PoiDto dto) {
+        Transaction tx = null;
+        try (Session session = repository.openSession()) {
+            tx = session.beginTransaction();
+
+            Poi poi = new Poi();
+            poi.setPoiName(dto.getName());
+            poi.setDescription(dto.getDescription());
+            poi.setLat(dto.getLat());
+            poi.setLng(dto.getLng());
+            poi.setCityId(dto.getCityId());
+
+            PoiCategory defaultCat = session.get(PoiCategory.class, 1L);
+            if (defaultCat == null) return false;
+            poi.setCategory(defaultCat);
+
+            MapEntity defaultMap = session.get(MapEntity.class, 1L);
+            if (defaultMap == null) return false;
+            poi.setMap(defaultMap);
+
+            session.persist(poi);
+
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean updatePoi(Long poiId, PoiDto dto) {
+        Transaction tx = null;
+        try (Session session = repository.openSession()) {
+            tx = session.beginTransaction();
+
+            Poi existing = session.get(Poi.class, poiId);
+            if (existing == null) return false;
+
+            existing.setPoiName(dto.getName());
+            existing.setDescription(dto.getDescription());
+            existing.setLat(dto.getLat());
+            existing.setLng(dto.getLng());
+
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+
 }
