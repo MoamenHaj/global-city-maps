@@ -6,6 +6,8 @@ import org.gcm.common.enums.MessageType;
 import org.gcm.common.ocsf.ConnectionToClient;
 import org.gcm.server.service.CatalogService;
 
+import java.util.Map;
+
 public class CatalogHandler {
 
     private final CatalogService catalogService;
@@ -53,4 +55,16 @@ public class CatalogHandler {
         boolean ok = catalogService.updateTour(dtoToUpdate);
         HandlerUtil.safeSend(client, new Message(MessageType.UPDATE_TOUR_RESPONSE, ok));
     }
+    public void handleGetToursCountPerCity(Message request, ConnectionToClient client) {
+        try {
+            Map<Long, Integer> counts = catalogService.getToursCountPerCity();
+            HandlerUtil.safeSend(client,
+                    new Message(MessageType.GET_TOURS_COUNT_PER_CITY_RESPONSE, counts));
+        } catch (Exception e) {
+            e.printStackTrace();
+            HandlerUtil.safeSend(client,
+                    new Message(MessageType.ERROR_RESPONSE, "Failed to load tours count: " + e.getMessage()));
+        }
+    }
+
 }

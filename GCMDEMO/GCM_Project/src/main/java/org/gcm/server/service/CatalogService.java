@@ -9,6 +9,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 
 public class CatalogService {
@@ -77,6 +78,9 @@ public class CatalogService {
         }
     }
 
+    public Map<Long, Integer> getToursCountPerCity() {
+        return repository.getToursCountPerCity();
+    }
 
 
     public List<TourDto> getCityTours(Long cityId, Long userId) {
