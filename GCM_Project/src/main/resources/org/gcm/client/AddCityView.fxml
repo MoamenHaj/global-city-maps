@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefWidth="1000.0" prefHeight="700.0"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.gcm.client.ui.controllers.AddCityController"
+            style="-fx-background-color: #f4f6f8; -fx-text-fill: #111827;">
+
+    <!-- Top Header -->
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT"
+              style="-fx-padding: 18; -fx-background-color: white;">
+            <!-- optional: controller can change this when editing -->
+            <Label fx:id="lblTitle" text="Add City (with Tours and POIs)"
+                   style="-fx-text-fill: #0f172a; -fx-font-weight: bold;">
+                <font><Font size="20"/></font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Back" onAction="#handleBack"
+                    style="-fx-background-color: #e5e7eb; -fx-text-fill: #111827; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-padding: 10;">
+            <content>
+                <VBox spacing="18" style="-fx-padding: 18;">
+
+                    <!-- City Info Card -->
+                    <VBox spacing="10"
+                          style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 10;">
+                        <Label text="City Information"
+                               style="-fx-text-fill: #0f172a; -fx-font-weight: bold;">
+                            <font><Font size="16"/></font>
+                        </Label>
+
+                        <GridPane hgap="12" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="120"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="City name:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                                   style="-fx-text-fill: #334155; -fx-font-weight: bold;"/>
+
+                            <!-- MUST match controller: tfName -->
+                            <TextField fx:id="tfName" promptText="e.g., Tel Aviv"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                       style="-fx-text-fill: #111827; -fx-prompt-text-fill: #9ca3af;"/>
+
+                            <Label text="Description:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                                   style="-fx-text-fill: #334155; -fx-font-weight: bold;"/>
+
+                            <!-- MUST match controller: taDesc -->
+                            <TextArea fx:id="taDesc" promptText="Short description..."
+                                      prefRowCount="3"
+                                      GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                      style="-fx-text-fill: #111827; -fx-prompt-text-fill: #9ca3af;"/>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Tours Card -->
+                    <VBox spacing="10"
+                          style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 10;">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Initial Tours"
+                                   style="-fx-text-fill: #0f172a; -fx-font-weight: bold;">
+                                <font><Font size="16"/></font>
+                            </Label>
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Button text="Add Tour" onAction="#handleAddTour"
+                                    style="-fx-background-color: #e5e7eb; -fx-text-fill: #111827; -fx-font-weight: bold;"/>
+                            <Button text="Edit Selected" onAction="#handleEditTour"
+                                    style="-fx-background-color: #e5e7eb; -fx-text-fill: #111827; -fx-font-weight: bold;"/>
+                            <Button text="Remove Selected" onAction="#handleRemoveTour"
+                                    style="-fx-background-color: #fee2e2; -fx-text-fill: #7f1d1d; -fx-font-weight: bold;"/>
+                        </HBox>
+
+                        <!-- MUST match controller: tvTours -->
+                        <TableView fx:id="tvTours" prefHeight="200"
+                                   style="-fx-control-inner-background: white;
+                                          -fx-background-color: white;
+                                          -fx-text-background-color: #111827;">
+                            <columns>
+                                <!-- MUST match controller column ids -->
+                                <TableColumn fx:id="colTourName" text="Tour Name" prefWidth="260"
+                                             style="-fx-text-fill: #111827;"/>
+                                <TableColumn fx:id="colTourPrice" text="Price" prefWidth="120"
+                                             style="-fx-text-fill: #111827;"/>
+                                <TableColumn fx:id="colTourDesc" text="Description" prefWidth="520"
+                                             style="-fx-text-fill: #111827;"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- POIs Card -->
+                    <VBox spacing="10"
+                          style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 10;">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Initial POIs"
+                                   style="-fx-text-fill: #0f172a; -fx-font-weight: bold;">
+                                <font><Font size="16"/></font>
+                            </Label>
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Button text="Add POI" onAction="#handleAddPoi"
+                                    style="-fx-background-color: #e5e7eb; -fx-text-fill: #111827; -fx-font-weight: bold;"/>
+                            <Button text="Edit Selected" onAction="#handleEditPoi"
+                                    style="-fx-background-color: #e5e7eb; -fx-text-fill: #111827; -fx-font-weight: bold;"/>
+                            <Button text="Remove Selected" onAction="#handleRemovePoi"
+                                    style="-fx-background-color: #fee2e2; -fx-text-fill: #7f1d1d; -fx-font-weight: bold;"/>
+                        </HBox>
+
+                        <!-- MUST match controller: tvPois -->
+                        <TableView fx:id="tvPois" prefHeight="220"
+                                   style="-fx-control-inner-background: white;
+                                          -fx-background-color: white;
+                                          -fx-text-background-color: #111827;">
+                            <columns>
+                                <!-- MUST match controller column ids -->
+                                <TableColumn fx:id="colPoiName" text="POI Name" prefWidth="240"
+                                             style="-fx-text-fill: #111827;"/>
+                                <TableColumn fx:id="colPoiLat" text="Lat" prefWidth="120"
+                                             style="-fx-text-fill: #111827;"/>
+                                <!-- controller expects Lng (not Lon) -->
+                                <TableColumn fx:id="colPoiLng" text="Lng" prefWidth="120"
+                                             style="-fx-text-fill: #111827;"/>
+                                <TableColumn fx:id="colPoiDesc" text="Description" prefWidth="480"
+                                             style="-fx-text-fill: #111827;"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Submit Card -->
+                    <HBox spacing="12" alignment="CENTER_RIGHT"
+                          style="-fx-background-color: white; -fx-padding: 16; -fx-background-radius: 10;">
+                        <!-- MUST match controller: lblStatus -->
+                        <Label fx:id="lblStatus" text=""
+                               style="-fx-text-fill: #b00020; -fx-font-weight: bold;"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <!-- optional: controller can change text when editing -->
+                        <Button fx:id="btnSubmit" text="Submit for Approval" onAction="#handleSubmit"
+                                style="-fx-background-color: #1976d2;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;"/>
+                    </HBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

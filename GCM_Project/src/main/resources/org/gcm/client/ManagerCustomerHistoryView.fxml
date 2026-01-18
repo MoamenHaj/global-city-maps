@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.gcm.client.ui.controllers.ManagerCustomerHistoryController"
+            prefWidth="900" prefHeight="600">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 15;">
+
+            <!-- Back as text only -->
+            <Hyperlink text="← Back to Catalog"
+                       onAction="#handleBack"
+                       style="-fx-text-fill: #1a73e8; -fx-font-size: 13; -fx-underline: true; -fx-border-color: transparent; -fx-padding: 0;" />
+
+            <Label text="Customer Purchase History"
+                   style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+            <!-- Select customer (no search / no auto-load) -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Select Customer" onAction="#handleSelectCustomer"/>
+                <Label fx:id="lblStatus"/>
+            </HBox>
+
+            <!-- This table shows ONLY the selected customer -->
+            <TableView fx:id="tblCustomers" prefHeight="170">
+                <columns>
+                    <TableColumn fx:id="colUsername" text="Username" prefWidth="180"/>
+                    <TableColumn fx:id="colEmail" text="Email" prefWidth="260"/>
+                    <TableColumn fx:id="colPhone" text="Phone" prefWidth="140"/>
+                </columns>
+            </TableView>
+
+            <!-- Optional: keep this button only if you kept handleLoadPurchases in controller -->
+            <!-- If you want auto-load after selection, you can delete this whole HBox -->
+            <HBox spacing="10">
+
+
+
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblPurchases" style="-fx-padding: 10;">
+            <columns>
+                <TableColumn fx:id="colTour" text="Tour" prefWidth="220"/>
+                <TableColumn fx:id="colCity" text="City" prefWidth="160"/>
+                <TableColumn fx:id="colPrice" text="Price" prefWidth="100"/>
+                <TableColumn fx:id="colDate" text="Date" prefWidth="220"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+</BorderPane>

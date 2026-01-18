@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" style="-fx-background-color: #f4f6f8;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.gcm.client.ui.controllers.ReportsController">
+    <children>
+        <Label layoutX="32.0" layoutY="24.0" text="Periodical System Reports" textFill="#2c3e50">
+            <font>
+                <Font name="System Bold" size="28.0" />
+            </font>
+        </Label>
+
+        <HBox alignment="CENTER_LEFT" layoutX="32.0" layoutY="80.0" spacing="15.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label text="Select City:" textFill="#7f8c8d">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                        <ComboBox fx:id="comboCity" prefWidth="180.0" promptText="All Cities" />
+                    </children>
+                </VBox>
+
+                <Separator orientation="VERTICAL" />
+
+                <VBox spacing="5.0">
+                    <children>
+                        <Label text="From Date:" textFill="#7f8c8d">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                        <DatePicker fx:id="dpStart" prefWidth="150.0" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="5.0">
+                    <children>
+                        <Label text="To Date:" textFill="#7f8c8d">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                        <DatePicker fx:id="dpEnd" prefWidth="150.0" />
+                    </children>
+                </VBox>
+
+                <Button fx:id="btnGenerate" mnemonicParsing="false" onAction="#handleGenerateReport" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #2980b9;" text="Generate" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="13.0" />
+                    </font>
+                </Button>
+            </children>
+        </HBox>
+
+        <HBox layoutX="32.0" layoutY="170.0" spacing="20.0">
+            <children>
+                <VBox alignment="CENTER" prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: white; -fx-background-radius: 5;">
+                    <children>
+                        <Label text="Total Purchases" textFill="#7f8c8d" />
+                        <Label fx:id="lblTotalPurchases" text="0" textFill="#27ae60">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER" prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: white; -fx-background-radius: 5;">
+                    <children>
+                        <Label text="Active Subscribers" textFill="#7f8c8d" />
+                        <Label fx:id="lblSubscribers" text="0" textFill="#8e44ad">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER" prefHeight="80.0" prefWidth="200.0" style="-fx-background-color: white; -fx-background-radius: 5;">
+                    <children>
+                        <Label text="Downloads/Views" textFill="#7f8c8d" />
+                        <Label fx:id="lblViews" text="0" textFill="#d35400">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <HBox layoutX="32.0" layoutY="270.0" prefHeight="350.0" prefWidth="886.0" spacing="20.0">
+            <children>
+                <VBox style="-fx-background-color: white; -fx-background-radius: 5;">
+                    <children>
+                        <Label text="Distribution" textFill="#34495e">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <PieChart fx:id="pieChart" prefHeight="320.0" prefWidth="350.0" />
+                    </children>
+                </VBox>
+
+                <VBox style="-fx-background-color: white; -fx-background-radius: 5;" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Activity Trend" textFill="#34495e">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <BarChart fx:id="barChart" prefHeight="320.0">
+                            <xAxis>
+                                <CategoryAxis label="Date / City" side="BOTTOM" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Count" side="LEFT" />
+                            </yAxis>
+                        </BarChart>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <Button layoutX="836.0" layoutY="32.0" mnemonicParsing="false" onAction="#handleBack" text="Back to Menu" />
+    </children>
+</AnchorPane>

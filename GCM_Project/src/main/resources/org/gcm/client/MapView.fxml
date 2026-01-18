@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.gcm.client.ui.controllers.MapController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10; -fx-background-color: #eee; -fx-border-color: #ccc; -fx-border-width: 0 0 1 0;">
+            <Button text="Back" onAction="#handleBack"/>
+            <Label fx:id="lblTitle" text="Tour Map">
+                <font><Font name="System Bold" size="18.0"/></font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Button fx:id="btnDownload"
+                    text="Download Map"
+                    onAction="#handleDownload"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="mapContainer" style="-fx-background-color: #ddd;">
+        </StackPane>
+    </center>
+</BorderPane>

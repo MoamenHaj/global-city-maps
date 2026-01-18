@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.gcm.client.ui.controllers.SearchResultCardController"
+      spacing="6"
+      style="-fx-background-color: white;
+             -fx-padding: 15;
+             -fx-background-radius: 10;
+             -fx-border-radius: 10;
+             -fx-border-color: #e0e0e0;
+             -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 8, 0, 0, 2);
+             -fx-cursor: hand;">
+
+    <Label fx:id="lblTitle"
+           wrapText="true"
+           style="-fx-text-fill: #0d1b2a;
+                  -fx-font-weight: bold;
+                  -fx-font-size: 18px;" />
+
+    <Label fx:id="lblSub"
+           wrapText="true"
+           style="-fx-text-fill: #555;
+                  -fx-font-size: 14px;" />
+
+</VBox>

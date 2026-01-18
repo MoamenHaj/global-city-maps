@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/a8cecb3c-cd51-4430-88fd-f78f11b4e020/console.sql" value="a8cecb3c-cd51-4430-88fd-f78f11b4e020" />
+    <file url="file://$PROJECT_DIR$/src/main/java/org/gcm/server/repo/GcmRepository.java" value="a8cecb3c-cd51-4430-88fd-f78f11b4e020" />
+  </component>
+</project>
